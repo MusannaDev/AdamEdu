@@ -1,0 +1,394 @@
+.orders-page {
+  width: 100%;
+  height: 100%;
+  background: #f8f8ff;
+  display: flex;
+}
+
+.orders-page .order-container {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: row;
+  flex: auto;
+}
+
+.orders-page .order-container .order-left {
+  width: 860px;
+  
+}
+
+.orders-page .order-container .order-right {
+  width: 360px;
+  height: auto;
+  margin-top: 86px;
+  margin-left: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.orders-page .order-container .order-right .order-info-box {
+  width: 360px;
+  height: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f8f8ff;
+  box-shadow: 14px 14px 5px 0px rgba(187, 187, 191, 1),inset 0px 1px 11px 12px rgba(211, 211, 231, 1),inset 0px 4px 16px 0px rgba(242, 189, 87, 0.04);
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.orders-page .order-container .order-right .order-info-box .member-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.orders-page .order-right .order-info-box .liner {
+  width: 100%;
+  border: 1px solid #a1a1a1;
+  margin-top: 40px;
+  margin-bottom: 8px;
+}
+
+.orders-page .order-info-box .order-user-img {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.orders-page .order-info-box .order-user-img .order-user-avatar {
+  width: 117px;
+  height: 112px;
+  filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+  border-radius: 37px;
+}
+
+.orders-page .order-info-box .order-user-img .order-user-icon-box {
+  position: relative;
+  padding: 5px;
+  width: 30px;
+  height: 30px;
+  top: 81%;
+  right: 0%;
+  display: flex;
+  background: rgba(0, 0, 0, 0.33);
+  border-radius: 37px;
+}
+
+.orders-page .order-user-icon-box .order-user-prof-img {
+  filter: brightness(0) invert(1);
+}
+
+.orders-page  .order-info-box .order-user-name {
+  margin-top: 10px;
+  font-family: "Commissioner";
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: 0%;
+  text-align: center;
+  color: rgba(8, 9, 13, 1);
+}
+
+.orders-page  .order-info-box .order-user-prof {
+  font-family: "Commissioner";
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: 0%;
+  text-align: center;
+  color: rgba(161, 161, 161, 1);
+}
+
+.orders-page  .order-info-box .order-user-address {
+  width: 90%;
+  display: flex;
+  flex-direction: row;
+}
+
+.orders-page  .order-info-box .order-user-address span {
+  font-family: "DM Sans";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0%;
+  text-align: center;
+  color: rgba(0, 0, 0, 1);
+}
+
+.orders-page .order-right .order-payment-box {
+  width: 360px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 200px;
+  border-radius: 16px;
+  box-shadow: 14px 14px 4px 0px rgba(188, 188, 191, 1),inset 0px 0px 9px 14px rgba(211, 211, 231, 1),inset 0px 4px 16px 0px rgba(242, 189, 87, 0.04);
+  background: rgba(248, 248, 254, 1);
+}
+
+.orders-page .order-right .order-payment-box .payment-details {
+  width: 300px;
+  height: 40px;
+  margin-top: 10px;
+  margin-left: 20px;
+  box-sizing: border-box;
+  border: 1px solid rgba(180, 170, 170, 1);
+  border-radius: 5px;
+  background: rgba(245, 245, 245, 1);
+}
+
+.orders-page .order-right .order-payment-box .payment-first {
+  margin-top: 30px;
+}
+
+.orders-page .order-right .order-payment-box .payment-details span {
+  font-family: "Commissioner";
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: 0%;
+  text-align: left;
+  color: rgba(119, 119, 119, 1);
+}
+
+.orders-page .order-right .order-payment-box .payment-cvv {
+  position: relative;
+  width: 300px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  margin-left: 20px;
+  gap: 10px;
+  font-family: "Commissioner";
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: 0%;
+  text-align: left;
+  color: rgba(119, 119, 119, 1);
+}
+
+.orders-page .order-right .order-payment-box .payment-cvv div {
+  width: 145px;
+  box-sizing: border-box;
+  border: 1px solid rgba(180, 170, 170, 1);
+  border-radius: 5px;
+  background: rgba(245, 245, 245, 1);
+}
+
+.orders-page .order-right .order-payment-box .payment-card-icons {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  margin-top: 60px;
+  margin-bottom: 30px;
+}
+
+.orders-page .order-right .order-payment-box .payment-card-icons div {
+  margin-right: 30px;
+}
+
+
+.orders-page .order-left .order-nav-frame {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  border: 1px solid #f8f8ff;
+}
+
+.orders-page .order-left .order-nav-frame .table-list {
+  display: flex;
+  justify-content: space-between;
+}
+
+.orders-page .order-main-content {
+  width: 855px;
+  height: auto;
+}
+
+.orders-page .order-main-content .order-main-box .order-box-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.orders-page .order-main-content .order-main-box .order-box-scroll::-webkit-scrollbar-thumb {
+  background-color: #8989db;
+  border-radius: 5px;
+}
+
+
+/* PAUSED ORDERS */
+
+.orders-page .order-main-box {
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin-bottom: 25px;
+  border-radius: 16px;
+  box-shadow: -13px 16px 4px  rgba(186, 186, 191, 1),inset 0px 4px 10px 9px rgba(211, 211, 231, 1),inset 0px -3px 20px 11px #f2bd570a;
+  background: rgba(248, 248, 254, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.order-box-scroll {
+  margin-top: 25px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.orders-page .order-box-scroll .orders-name-price {
+  position: relative;
+  height: 47px;
+  margin-top: 5px;
+  margin-left: 50px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.orders-page .order-box-scroll .orders-name-price .order-dish-img {
+  position: relative;
+  width: 50px;
+  height: 47px;
+  border-radius: 29px;
+  background-size: cover;
+}
+
+.orders-page .order-box-scroll .orders-name-price .title-dish {
+  position: relative;
+  width: 260px;
+  height: 36px;
+  margin-left: 20px;
+  font-family: "Commissioner";
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: 0%;
+  text-align: left;
+  color: rgba(0, 0, 0, 1);
+}
+
+.orders-page .order-box-scroll .orders-name-price .price-box {
+  position: relative;
+  max-width: 170px;
+  height: 100%;
+  margin-left: 150px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.orders-page .order-box-scroll .orders-name-price .price-box p {
+  font-family: "Poppins";
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 27px;
+  letter-spacing: 0%;
+  text-align: center;
+  color: rgba(38, 38, 38, 0.88);
+}
+
+.orders-page .order-main-content .order-main-box .total-price-box {
+  position: relative;
+  width: auto;
+  height: auto;
+  margin: 10px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.orders-page .order-main-content .orders-name-price p {
+  font-family: "Commissioner";
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: 0%;
+  text-align: left;
+  color: rgba(0, 0, 0, 1);
+}
+
+
+.orders-page .order-main-content .order-main-box .cancel-button {
+  max-height: 40px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  background-color: #d2b68c;
+}
+
+.orders-page .order-main-content .order-main-box .pay-button {
+  max-height: 40px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  background-color: #70b45b;
+  color: white;
+}
+
+.orders-page .order-main-content .order-main-box .box-total {
+  position: relative;
+  max-width: 535px;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.orders-page .order-main-content .order-main-box .box-total p {
+  color: rgb(50, 50, 50);
+  font-family: "Commissioner";
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+.orders-page .order-main-content .order-main-box .buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 40px;
+}
+
+.orders-page .total-price-box .buttons .data-compl {
+  font-family: "Commissioner";
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+  text-align: left;
+  color: rgb(75, 75, 75);
+}
+
+.orders-page .total-price-box .buttons .verify-button {
+  width: 138.94px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  color: #FFFFFF;
+  background: #3A87CB;
+  color: rgba(255, 255, 255, 1);
+  font-family: "Commissioner";
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+  letter-spacing: 0%;
+  text-align: center;
+  }
