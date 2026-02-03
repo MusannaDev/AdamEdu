@@ -1,11 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { HomePageState } from "../../../lib/types/screen";
-import NewDishes from "./NewDishes";
 
 const initialState: HomePageState = {
     popularDishes: [],
     newDishes: [],
     topUsers: [],
+    popularCourses: [],
 };
 
 const homePageSlice = createSlice({
@@ -21,10 +21,13 @@ const homePageSlice = createSlice({
     setTopUsers: (state, action) => {
       state.topUsers = action.payload;
     },
+    setPopularCourses: (state, action) => {
+      state.popularCourses = action.payload
+    },
   }
 });
 
-export const {setPopularDishes, setNewDishes, setTopUsers} = 
+export const {setPopularCourses, setPopularDishes, setNewDishes, setTopUsers} = 
   homePageSlice.actions;
 
 const HomePageReducers = homePageSlice.reducer;

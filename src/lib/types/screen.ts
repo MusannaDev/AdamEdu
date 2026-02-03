@@ -1,3 +1,4 @@
+import { Course } from "./course";
 import { Member } from "./member";
 import { Order } from "./order";
 import { Product } from "./product";
@@ -15,6 +16,7 @@ export interface HomePageState {
   popularDishes: Product[];
   newDishes: Product[];
   topUsers: Member[];
+  popularCourses: Course[];
 }
 
 /* PRODUCTS PAGE */

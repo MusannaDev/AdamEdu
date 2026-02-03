@@ -8,19 +8,25 @@ import Events from "./Events";
 import Statistics from "./Statistics";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
-import { setNewDishes, setPopularDishes, setTopUsers } from "./slice";
+import { setNewDishes, setPopularCourses, setPopularDishes, setTopUsers } from "./slice";
 import { Product } from "../../../lib/types/product";
 import ProductService from "../../services/ProductService";
 import { ProductCollection } from "../../../lib/enums/product.enum";
-import "../../../css/home.css"
+
 import MemberService from "../../services/MemberService";
 import { Member } from "../../../lib/types/member";
+import { Course } from "../../../lib/types/course";
+import CoursesSection from "./CoursesSection";
+import FeaturesSection from "./FeaturesSection";
+import "../../../css/home.css"
+import CTASection from "./CTASection";
 
 /* REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
   setPopularDishes: (data: Product[]) => dispatch (setPopularDishes(data)),
   setNewDishes: (data: Product[]) => dispatch(setNewDishes(data)),
   setTopUsers: (data: Member[]) => dispatch(setTopUsers(data)),
+  setPopularCourses: (data: Course[]) => dispatch(setPopularCourses(data)),
 });
 
 
@@ -69,9 +75,12 @@ export default function HomePage() {
 
   return(
     <div className={"homepage"}>
-      <Statistics />
-      <PopularDishes />
-      <NewDishes />
+      <CoursesSection />
+      <FeaturesSection/>
+      <CTASection/>
+      {/* <Statistics />
+      <PopularDishes /> */}
+     {/*  <NewDishes /> */}
       <Advertisement />
       <ActiveUsers />
       <Events />

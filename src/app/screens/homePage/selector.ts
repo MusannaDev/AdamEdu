@@ -18,3 +18,8 @@ export const retrieveTopUsers = createSelector(
   (HomePage: HomePageState) => HomePage.topUsers
 );
 
+export const retrievePopularCourses = createSelector(
+  selectHomePage, 
+  (HomePage: HomePageState) => HomePage.popularCourses
+);
+
