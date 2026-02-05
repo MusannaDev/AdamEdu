@@ -18,6 +18,7 @@ import useGlobals from "./hooks/useGlobal";
 import "../css/app.css";
 import "../css/navbar.css";
 import "../css/footer.css";
+import CoursesPage from "./screens/coursesPage";
 
 
 function App() {
@@ -82,9 +83,15 @@ function App() {
           />
         )}
         <Switch>
-          <Route path="/products">
-            <ProductsPage onAdd={onAdd} />
+          <Route path="/courses">
+            <CoursesPage onAdd={onAdd} />
           </Route>
+          {/* <Route path="/research">
+            <ResearchPage  />
+          </Route>
+          <Route path="/events">
+            <EventPage  />
+          </Route> */}
           <Route path="/orders">
             <OrdersPage />
           </Route>

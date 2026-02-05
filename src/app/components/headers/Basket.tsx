@@ -73,8 +73,8 @@ export default function Basket(props: BasketProps) {
         aria-expanded={open ? "true" : undefined}
         onClick={handleClick}
       >
-        <Badge badgeContent={cartItems.length} color="secondary">
-          <img src={"/icons/shopping-cart.svg"} />
+        <Badge badgeContent={cartItems.length} >
+          <img src={"/icons/shop-cart.png"} className="shop-cart" />
         </Badge>
       </IconButton>
       <Menu

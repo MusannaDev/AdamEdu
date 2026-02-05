@@ -9,6 +9,7 @@ export interface AppRootState {
   homePage: HomePageState;
   productsPage: ProductsPageState;
   ordersPage: OrdersPageState;
+  coursesPage: CoursesPageState;
 }
 
 /* HOMEPAGE */
@@ -24,10 +25,15 @@ export interface ProductsPageState {
   restaurant: Member | null;
   chosenProduct: Product | null;
   products: Product[];
+  
 }
 /* ORDERS PAGE */
 export interface OrdersPageState {
   pausedOrders: Order[];
   processOrders: Order[];
   finishedOrders: Order[];
+}
+
+export interface CoursesPageState {
+  courses: Course[];
 }

@@ -20,6 +20,7 @@ interface ProductsPageProps {
         <Route path={`${products.path}/:productId`}>
           <ChosenProduct onAdd={onAdd} />
         </Route>
+
         <Route path={`${products.path}`}>
           <Products onAdd={onAdd} />
         </Route>

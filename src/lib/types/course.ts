@@ -13,6 +13,8 @@ export interface Course {
   courseDesc?: string;
   courseImages: string[];
   courseViews: number;
+  courseRating: number;
+  courseTitle: string;
   createdAt: Date;
   updatedAt: Date;
 }

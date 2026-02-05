@@ -1,5 +1,5 @@
 import React, { ChangeEvent, useEffect, useState } from "react";
-import { Badge, Button, Container, Input, PaginationItem } from "@mui/material";
+import { Badge, Button, Container, PaginationItem } from "@mui/material";
 import { Box, Stack } from "@mui/material";
 import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
 import SearchIcon from "@mui/icons-material/Search";

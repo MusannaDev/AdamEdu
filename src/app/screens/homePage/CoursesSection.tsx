@@ -1,9 +1,3 @@
-/**
- * CoursesSection Component - Redux Integration
- * Course cards with image overlay, title, views, and description
- * Uses Redux selector with createSelector pattern
- */
-
 import { Box, Container, Stack } from '@mui/material';
 import React from 'react';
 import { CssVarsProvider } from '@mui/joy/styles';

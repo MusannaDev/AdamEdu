@@ -236,6 +236,7 @@
   overflow: hidden;
   transform: perspective(0px);
   box-shadow: -3px 0px 20px 14px #34343480;
+  margin-top: 100px;
 }
 
 .homepage .ads-restaurant-frame .ads-video {
@@ -919,6 +920,7 @@
   padding: 2rem 0;
   background-color: #FDB714;
   color: #1a1a1a;
+  margin-top: 80px;
 }
 
 .cta-container {

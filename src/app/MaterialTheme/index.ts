@@ -11,7 +11,7 @@ const light = {
 	palette: {
 		type: 'light',
 		background: {
-			default: '#f8f8ff',
+			default: '#FDB714',
 			paper: common.white,
 		},
 		primary: {
@@ -20,7 +20,7 @@ const light = {
 		},
 		secondary: {
 			contrastText: '#343434',
-			main: '#3a8778ffff',
+			main: '#eff5f4ff',
 		},
 		text: {
 			primary: '#343434',

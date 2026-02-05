@@ -81,6 +81,8 @@
   font-size: 18px;
   transition: color 0.3s;
   position: relative;
+  margin-left: 40px;
+  margin-right: 40px;
 }
 
 .nav-link:hover {
@@ -104,24 +106,23 @@
   background-color: #e0b010;
 }
 
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
 
-.apply-now-btn {
-  border: 2px solid #000000;
+.links .login-button {
+  background: #ffc401;
   color: #000000;
   font-weight: 600;
-  padding: 8px 24px;
+  padding: 8px 35px;
   text-transform: none;
-  font-size: 14px;
+  font-size: 20px;
+  border-radius: 4px;
+  text-transform: none;
+  font-size: 18px;
+  margin-left: 30px;
 }
 
 .apply-now-btn:hover {
-  background-color: #000 !important;
-  color: #fff !important;
+  background-color: #000;
+  color: #fff;
 }
 
 .user-avatar {
@@ -148,7 +149,7 @@
 }
 .hero-content {
   width: 650px;
-  height: 500px;
+  height: 700px;
 }
 
 .hero-text {
@@ -176,22 +177,21 @@
   gap: 16px;
 }
 
-.hero-btn-learn {
+.hero-btn-primary {
   background: #f9c411;
   color: #000000;
   font-weight: 900;
   padding: 12px 32px;
-  text-transform: none;
   font-size: 20px;
   border-radius: 4px;
 }
 
-.hero-btn-learn:hover {
+.hero-btn-primary:hover {
   background-color: #000;
   color: white;
 }
 
-.hero-btn-contact {
+.hero-btn-secondary {
   color: #000;
   font-weight: 600;
   padding: 12px 32px;
@@ -201,7 +201,7 @@
   background-color: #f9c411;
 }
 
-.hero-btn-contact:hover {
+.hero-btn-secondary:hover {
   background-color: #000000;
   color: #fff;
 }

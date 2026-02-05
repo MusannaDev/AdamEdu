@@ -1,4 +1,4 @@
-import { Box, Button, Container, ListItemIcon, Menu, MenuItem, Stack } from "@mui/material";
+import { Box, Button, Container, ListItemIcon, Menu, MenuItem, Stack, Typography } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
 import { CartItem } from "../../../lib/types/search";
@@ -27,7 +27,6 @@ export default function OtherNavbar(props: OtherNavbarProps) {
       onRemove, 
       onDelete, 
       onDeleteAll, 
-      setSignupOpen, 
       setLoginOpen,
       handleLogoutClick,
       anchorEl,
@@ -40,24 +39,42 @@ export default function OtherNavbar(props: OtherNavbarProps) {
     return <div className="other-navbar">
       <Container className="navbar-container">
         <Stack className="menu">
-          <Box>
+          <Box className= {"logo"}>
             <NavLink to={"/"}>
-              <img className="brand-logo" src="/icons/burak.svg"/>
+              <img className="brand-logo" src="/img/adam-edu-logo2.png" alt="AdamEdu" />
             </NavLink>
+            <Box className="logo-text">
+              <Typography variant="h4" className="logo-title">
+                Adam Global
+              </Typography>
+              <Typography variant="h5" className="logo-subtitle">
+                Education Center
+              </Typography>
+            </Box>
           </Box>
           <Stack className="links">
             <Box className={"hover-line"}>
-              <NavLink to={"/"} activeClassName={"underline"}>Home</NavLink>
+              <NavLink to={"/"} className={"nav-link"} activeClassName={"underline"}>Home</NavLink>
+            </Box>
+            
+            <Box className={"hover-line"}>
+              <NavLink 
+                to={"/courses"} 
+                className={"nav-link"}
+                activeClassName={"underline"}
+              >Courses</NavLink>
             </Box>
             <Box className={"hover-line"}>
               <NavLink 
-                to={"/products"} 
+                to={"/event"} 
+                className={"nav-link"}
                 activeClassName={"underline"}
-              >Products</NavLink>
+              >Event</NavLink>
             </Box>
             {authMember ? (
               <Box className={"hover-line"}>
                 <NavLink 
+                  className={"nav-link"}
                   to={"/orders"} 
                   activeClassName={"underline"}
                 >Orders</NavLink>
@@ -67,13 +84,23 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               <Box className={"hover-line"}>
                 <NavLink 
                   to={"/member-page"} 
+                  className={"nav-link"}
                   activeClassName={"underline"}
                 >My Page</NavLink>
               </Box>
             ) : null}
             <Box className={"hover-line"}>
-              <NavLink to={"/help"} activeClassName={"underline"}>Help</NavLink>
+              <NavLink to={"/help"} activeClassName={"underline"} className={"nav-link"}>Help</NavLink>
             </Box>
+
+            <Box className={"hover-line"}>
+              <NavLink 
+                to={"/contact"} 
+                className={"nav-link"}
+                activeClassName={"underline"}
+              >Contact</NavLink>
+            </Box>
+
             {/* BASKET */}
   
             <Basket 

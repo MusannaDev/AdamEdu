@@ -1,8 +1,9 @@
-import { configureStore, ThunkAction, Action, getDefaultMiddleware } from "@reduxjs/toolkit";
+import { configureStore, ThunkAction, Action,  } from "@reduxjs/toolkit";
 import HomePageReducers from "./screens/homePage/slice";
 import reduxLogger from "redux-logger";
 import ProductsPageReducers from "./screens/productsPage/slice";
 import OrdersPageReducers from "./screens/ordersPage/slice";
+import CoursesPageReducers from "./screens/coursesPage/slice";
 
 export const store = configureStore({
   middleware: (getDefaultMiddleware) => 
@@ -12,6 +13,7 @@ export const store = configureStore({
     homePage: HomePageReducers,
     productsPage: ProductsPageReducers,
     ordersPage: OrdersPageReducers,
+    coursesPage: CoursesPageReducers,
   },
 });
 
