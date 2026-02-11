@@ -82,6 +82,7 @@ export default function Courses(props: CoursesProps) {
       if(searchText === "") {
         courseSearch.search = "";
         /* setProductSearch({ ...productSearch }) */
+       
       }
     }, [searchText]);
 
@@ -164,9 +165,18 @@ export default function Courses(props: CoursesProps) {
           <Stack spacing={2}>
              <Stack direction="row" spacing={1} alignItems="center" flexWrap={"wrap"} gap={1}>
                 <Typography variant="subtitle1">Sort by:</Typography>
-                <Chip label="Newest" onClick={() => searchOrderHandler("createdAt")} color={courseSearch.order === 'createdAt' ? 'primary' : 'default'} />
-                <Chip label="Price" onClick={() => searchOrderHandler("coursePrice")} color={courseSearch.order === 'coursePrice' ? 'primary' : 'default'} />
-                <Chip label="Popular" onClick={() => searchOrderHandler("courseViews")} color={courseSearch.order === 'courseViews' ? 'primary' : 'default'} />
+                <Chip 
+                  label="Newest" onClick={() => searchOrderHandler("createdAt")} 
+                  color={courseSearch.order === 'createdAt' ? 'primary' : 'default'} 
+                />
+                <Chip 
+                  label="Price" onClick={() => searchOrderHandler("coursePrice")} 
+                  color={courseSearch.order === 'coursePrice' ? 'primary' : 'default'} 
+                />
+                <Chip 
+                  label="Popular" onClick={() => searchOrderHandler("courseViews")} 
+                  color={courseSearch.order === 'courseViews' ? 'primary' : 'default'} 
+                />
             </Stack>
             <Stack direction="row" spacing={1} alignItems="center" flexWrap={"wrap"} gap={1}>
               <Typography variant="subtitle1">Category:</Typography>

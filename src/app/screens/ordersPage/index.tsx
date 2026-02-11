@@ -8,11 +8,9 @@ import { Container, Box, Stack } from "@mui/material";
 import PausedOrders from "./PausedOrders";
 import ProcessOrders from "./ProcessOrders";
 import FinishedOrders from "./FinishedOrders";
-import TabPanel from '@mui/joy/TabPanel';
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { setPausedOrders, setProcessOrders, setFinishedOrders } from "./slice";
-import TabList  from '@mui/lab/TabList';
 import { Order, OrderInquiry } from '../../../lib/types/order';
 import { OrderStatus } from '../../../lib/enums/order.enum';
 import OrderService from '../../services/OrderService';
@@ -108,8 +106,8 @@ const actionDispatch = (dispatch: Dispatch) => ({
               <div className="order-user-icon-box">
                 <img 
                   src={
-                    authMember?.memberType === MemberType.RESTAURANT 
-                    ? "/icons/restaurant.svg"
+                    authMember?.memberType === MemberType.ADMIN 
+                    ? "/icons/admin.svg"
                     : "/icons/user-badge.svg"
                   } 
                   className="order-user-prof-img" 

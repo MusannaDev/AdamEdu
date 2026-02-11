@@ -98,7 +98,7 @@ export default function Products(props: ProductsProps) {
         <Stack flexDirection={"column"} alignItems={"center"}>
           <Stack className="avatar-big-box">
             <Box className="top-text">
-              Burak Restaurant 
+              Burak admin 
             </Box>
 
             <Stack className="avatar-bottom-box">
@@ -314,17 +314,17 @@ export default function Products(props: ProductsProps) {
       <div className="brands-logo">
         <Box className={"brands-logo-title"}>Our Family Brands</Box>
 
-        <Stack className="restaurant-cards-frame">
-          <Box className={"restaurant-cards"}>
+        <Stack className="admin-cards-frame">
+          <Box className={"admin-cards"}>
             <img className="card-images" src="/img/gurme.webp" alt="" />
           </Box>
-          <Box className={"restaurant-cards"}>
+          <Box className={"admin-cards"}>
             <img className="card-images" src="/img/seafood.webp" alt="" />
           </Box>
-          <Box className={"restaurant-cards"}>
+          <Box className={"admin-cards"}>
             <img className="card-images" src="/img/sweets.webp" alt="" />
           </Box>
-          <Box className={"restaurant-cards"}>
+          <Box className={"admin-cards"}>
             <img className="card-images" src="/img/doner.webp" alt="" />
           </Box>
         </Stack>

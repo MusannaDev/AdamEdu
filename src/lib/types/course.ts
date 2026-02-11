@@ -8,7 +8,7 @@ export interface Course {
   courseName: string;
   coursePrice: number;
   courseLeftCount: number;
-  courseSize: CourseType;
+  courseType: CourseType;
   courseVolume: number;
   courseDesc?: string;
   courseImages: string[];
@@ -28,30 +28,5 @@ export interface CourseInquiry {
 }
 
 
-export interface CourseInput {
-  courseStatus?: CourseStatus;
-  CourseCollection: CourseCollection;
-  courseName: string;
-  coursePrice: number;
-  courseLeftCount: number;
-  courseType?: CourseType;
-  courseVolume?: number;
-  courseDesc?: string;
-  courseImages?: string[];
-  courseViews?: number;
-}
 
-export interface CourseUpdateInput {
-  _id: string;
-  courseStatus?: CourseStatus;
-  CourseCollection?: CourseCollection;
-  courseName?: string;
-  coursePrice?: number;
-  courseLeftCount?: number;
-  courseSize?: CourseType;
-  courseVolume?: number;
-  courseDesc?: string;
-  courseImages?: string[];
-  courseViews?: number;
-}
 

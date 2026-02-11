@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import { ProductsPageState } from "../../../lib/types/screen";
 
 const initialState: ProductsPageState = {
-    restaurant: null,
+    admin: null,
     chosenProduct: null,
     products: [],
     
@@ -12,8 +12,8 @@ const productsPageSlice = createSlice({
   name: "productsPage",
   initialState,
   reducers: {
-    setRestaurant: (state, action) => {
-      state.restaurant = action.payload;
+    setAdmin: (state, action) => {
+      state.admin = action.payload;
     },
 
     setChosenProduct: (state, action) => {
@@ -28,7 +28,7 @@ const productsPageSlice = createSlice({
   }
 });
 
-export const {setRestaurant, setChosenProduct, setProducts,} = 
+export const {setAdmin, setChosenProduct, setProducts,} = 
   productsPageSlice.actions;
 
 const ProductsPageReducers = productsPageSlice.reducer;

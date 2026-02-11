@@ -6,7 +6,7 @@ class CourseService {
   private readonly path: string;
 
   constructor() {
-    this.path = serverApi;
+    this.path = serverApi || 'http://localhost:3000';
   }
 
   public async getCourses(input: CourseInquiry): Promise<Course[]> {
@@ -19,7 +19,9 @@ class CourseService {
       const result = await axios.get(url);
       console.log("getCourses:", result);
       
+      console.log("result.data", result.data);
       return result.data;
+      
     } catch(err){
       console.log("Error, getCourses:", err);
       throw err;

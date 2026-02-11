@@ -66,7 +66,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             </Box>
             <Box className={"hover-line"}>
               <NavLink 
-                to={"/event"} 
+                to={"/events"} 
                 className={"nav-link"}
                 activeClassName={"underline"}
               >Event</NavLink>

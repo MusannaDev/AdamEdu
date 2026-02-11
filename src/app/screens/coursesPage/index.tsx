@@ -4,6 +4,7 @@ import { CartItem } from "../../../lib/types/search";
 import Courses from "./Courses";
 import "../../../css/courses.css";
 
+
 interface CoursesPageProps {
   onAdd: (item: CartItem) => void;
 }

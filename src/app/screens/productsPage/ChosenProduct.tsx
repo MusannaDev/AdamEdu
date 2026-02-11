@@ -13,12 +13,12 @@ import { FreeMode, Navigation, Thumbs } from "swiper";
 
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
-import { setChosenProduct, setRestaurant, } from "./slice";
+import { setChosenProduct, setAdmin, } from "./slice";
 import { Product } from "../../../lib/types/product";
 
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrieveChosenProduct, retrieveProducts, retrieveRestaurant } from "./selector";
+import { retrieveChosenProduct, retrieveAdmin } from "./selector";
 import { Member } from "../../../lib/types/member";
 import { useParams } from "react-router-dom";
 import ProductService from "../../services/ProductService";
@@ -28,7 +28,7 @@ import { CartItem } from "../../../lib/types/search";
 
 /* REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
-  setRestaurant: (data: Member) => dispatch (setRestaurant(data)),
+  setAdmin: (data: Member) => dispatch (setAdmin(data)),
   setChosenProduct: (data: Product) => dispatch (setChosenProduct(data)),
 });
 
@@ -38,9 +38,9 @@ const chosenProductRetriever = createSelector(
 );
 
 
-const restaurantRetriever = createSelector(
-  retrieveRestaurant,
-  (restaurant) => ({ restaurant })
+const adminRetriever = createSelector(
+  retrieveAdmin,
+  (admin) => ({ admin })
 );
 
 interface ChosenProductProps {
@@ -50,9 +50,9 @@ interface ChosenProductProps {
 export default function ChosenProduct(props: ChosenProductProps) {
   const { onAdd } = props;
   const {productId} = useParams<{ productId: string }>();
-  const { setRestaurant, setChosenProduct } = actionDispatch(useDispatch());
+  const { setAdmin, setChosenProduct } = actionDispatch(useDispatch());
   const { chosenProduct } = useSelector(chosenProductRetriever);
-  const { restaurant } = useSelector(restaurantRetriever);
+  const { admin } = useSelector(adminRetriever);
 
   useEffect(() => {
     const product = new ProductService();
@@ -63,10 +63,10 @@ export default function ChosenProduct(props: ChosenProductProps) {
 
     const member = new MemberService();
     member 
-      .getRestaurant()
-      .then(data => setRestaurant(data))
+      .getAdmin()
+      .then(data => setAdmin(data))
       .catch(err => console.log(err))
-  }, []);
+  }, [productId, setAdmin, setChosenProduct]);
 
   if(!chosenProduct) return null;
   return (
@@ -86,7 +86,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
                 const imagePath = `${serverApi}/${ele}`;
                 return (
                   <SwiperSlide key={index}>
-                    <img className="slider-image" src={imagePath} />
+                    <img className="slider-image" src={imagePath} alt="slider-image" />
                   </SwiperSlide>
                 );
               }
@@ -96,8 +96,8 @@ export default function ChosenProduct(props: ChosenProductProps) {
         <Stack className={"chosen-product-info"}>
           <Box className={"info-box"}>
             <strong className={"product-name"}>{chosenProduct?.productName}</strong>
-            <span className={"resto-name"}>{restaurant?.memberNick}</span>
-            <span className={"resto-name"}>{restaurant?.memberPhone}</span>
+            <span className={"resto-name"}>{admin?.memberNick}</span>
+            <span className={"resto-name"}>{admin?.memberPhone}</span>
             <Box className={"rating-box"}>
               <Rating name="half-rating" defaultValue={2.5} precision={0.5} />
               <div className={"evaluation-box"}>

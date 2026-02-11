@@ -27,10 +27,11 @@ const actionDispatch = (dispatch: Dispatch) => ({
 
 export default function HomePage() {
   const { setTopUsers } = actionDispatch(useDispatch());
+  const { setPopularCourses } = actionDispatch(useDispatch());
   // Selector: Store => Data
   
   useEffect(() => {
-    const course = new CourseService;
+    const course = new CourseService();
     course
       .getCourses({
         page: 1,
@@ -45,7 +46,7 @@ export default function HomePage() {
       
     // componentDidMount
     // Backend server data request => Data
-    const member = new MemberService;
+    const member = new MemberService();
     member
       .getTopUsers()
       .then(data => {
@@ -54,7 +55,7 @@ export default function HomePage() {
       .catch((err) => console.log(err));
     // Slice: Data => Store
 
-  }, []);
+  }, [setPopularCourses, setTopUsers]);
 
   return(
     <div className={"homepage"}>

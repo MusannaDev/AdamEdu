@@ -20,11 +20,11 @@ const light = {
 		},
 		secondary: {
 			contrastText: '#343434',
-			main: '#eff5f4ff',
+			main: '#bbbfbeff',
 		},
 		text: {
 			primary: '#343434',
-			secondary: '#d7b586',
+			secondary: '#4d4c4bff',
 			dark: common.black,
 		},
 	},
