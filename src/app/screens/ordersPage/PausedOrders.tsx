@@ -7,6 +7,7 @@ import { createSelector } from "reselect";
 import { retrievePausedOrders, } from "./selector";
 import { Messages, serverApi } from "../../../lib/config";
 import { Order, OrderItem, OrderUpdateInput } from '../../../lib/types/order';
+import { Course } from '../../../lib/types/course';
 import { Product } from '../../../lib/types/product';
 import { T } from '../../../lib/types/common';
 import { sweetErrorHandling } from '../../../lib/sweetAlert';
@@ -88,21 +89,49 @@ export default function PausedOrders(props: PausedOrdersProps) {
             <Box key={order._id} className={"order-main-box"}>
               <Box className={"order-box-scroll"}>
                 {order?.orderItems?.map((item: OrderItem) => {
-                  const product: Product = order.productData.filter(
-                    (ele: Product) => item.productId === ele._id
-                  )[0];
-                  const imagePath = `${serverApi}/${product.productImages[0]}`
+                  // Null check va array check
+                  if (!order.courseData || !Array.isArray(order.courseData)) {
+                    console.log("courseData mavjud emas yoki array emas:", order);
+                    return null;
+                  }
+                  
+                  // courseId yoki productId bo'lishi mumkin
+                  const itemId = item.courseId || item.productId;
+                  
+                  if (!itemId) {
+                    console.log("Item ID topilmadi:", item);
+                    return null;
+                  }
+                  
+                  const course: Course | undefined = order.courseData.find(
+                    (ele: Course) => ele && ele._id === itemId
+                  );
+                  
+                  if (!course) {
+                    console.log("Course topilmadi, ID:", itemId);
+                    return null;
+                  }
+                  
+                  if (!course.courseImages || !course.courseImages[0]) {
+                    console.log("Course images mavjud emas:", course);
+                    return null;
+                  }
+                  
+                  const imagePath = `${serverApi}/${course.courseImages[0]}`
+                  
                   return(
-                    <Box key={item.productId} className={"orders-name-price"}>
+                    <Box key={itemId} className={"orders-name-price"}>
                       <img
                         src={imagePath}
-                        className={"order-dish-img"} />
-                      <p className={"title-dish"}>{product.productName}</p>
+                        className={"order-dish-img"} 
+                        alt={course.courseName || 'Course'}
+                      />
+                      <p className={"title-dish"}>{course.courseName}</p>
                       <Box className={"price-box"}>
                         <p>${item.itemPrice}</p>
-                        <img src={"/icons/close.svg"} />
+                        <img src={"/icons/close.svg"} alt="x" />
                         <p>{item.itemQuantity}</p>
-                        <img src={"/icons/pause.svg"} />
+                        <img src={"/icons/pause.svg"} alt="=" />
                         <p style={{ marginLeft: "15px" }}>${item.itemQuantity * item.itemPrice}</p>
                       </Box>
                     </Box>
@@ -114,14 +143,14 @@ export default function PausedOrders(props: PausedOrdersProps) {
                 <Box className="box-total">
                   <p 
                   style={{fontWeight: "600"}}
-                  >Product price</p>
+                  >Course price</p>
                   <p>${order.orderTotal - order.orderDelivery}</p>
-                  <img src="/icons/plus.svg" />
+                  <img src="/icons/plus.svg" alt="+" />
                   <p 
                     style={{fontWeight: "600"}}
                   >Delivery cost</p>
                   <p>${order.orderDelivery}</p>
-                  <img src="/icons/pause.svg" alt="" />
+                  <img src="/icons/pause.svg" alt="=" />
                   <p>Total</p>
                   <p>${order.orderTotal}</p>
                 </Box>
@@ -151,6 +180,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
             <img 
               src="/icons/noimage-list.svg" 
               style={{ width: 300, height: 300}} 
+              alt="No orders"
             />
           </Box>
         ))}
@@ -158,4 +188,3 @@ export default function PausedOrders(props: PausedOrdersProps) {
     </TabPanel>
   )
 }
-

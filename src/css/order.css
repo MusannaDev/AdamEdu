@@ -1,8 +1,9 @@
 .orders-page {
   width: 100%;
-  height: 100%;
-  background: #f8f8ff;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #cbe2ff, #ffffff);
   display: flex;
+  padding: 40px 0;
 }
 
 .orders-page .order-container {
@@ -10,11 +11,17 @@
   display: flex;
   flex-direction: row;
   flex: auto;
+  gap: 30px;
 }
 
 .orders-page .order-container .order-left {
-  width: 860px;
-  
+  width: 900px;
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  padding-right: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  margin-right: 20px;
 }
 
 .orders-page .order-container .order-right {
@@ -29,14 +36,20 @@
 .orders-page .order-container .order-right .order-info-box {
   width: 360px;
   height: auto;
-  padding: 20px;
+  padding: 30px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #f8f8ff;
-  box-shadow: 14px 14px 5px 0px rgba(187, 187, 191, 1),inset 0px 1px 11px 12px rgba(211, 211, 231, 1),inset 0px 4px 16px 0px rgba(242, 189, 87, 0.04);
-  border-radius: 16px;
+  background: white;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+  border-radius: 20px;
   margin-bottom: 25px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.orders-page .order-container .order-right .order-info-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
 }
 
 .orders-page .order-container .order-right .order-info-box .member-box {
@@ -47,9 +60,11 @@
 
 .orders-page .order-right .order-info-box .liner {
   width: 100%;
-  border: 1px solid #a1a1a1;
-  margin-top: 40px;
-  margin-bottom: 8px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #667eea, transparent);
+  border: none;
+  margin-top: 30px;
+  margin-bottom: 20px;
 }
 
 .orders-page .order-info-box .order-user-img {
@@ -60,63 +75,91 @@
 }
 
 .orders-page .order-info-box .order-user-img .order-user-avatar {
-  width: 117px;
-  height: 112px;
-  filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
-  border-radius: 37px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #667eea;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.orders-page .order-info-box .order-user-img .order-user-avatar:hover {
+  transform: scale(1.05);
 }
 
 .orders-page .order-info-box .order-user-img .order-user-icon-box {
-  position: relative;
-  padding: 5px;
-  width: 30px;
-  height: 30px;
-  top: 81%;
-  right: 0%;
+  position: absolute;
+  padding: 8px;
+  width: 35px;
+  height: 35px;
+  bottom: -5px;
+  right: -5px;
   display: flex;
-  background: rgba(0, 0, 0, 0.33);
-  border-radius: 37px;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 }
 
 .orders-page .order-user-icon-box .order-user-prof-img {
   filter: brightness(0) invert(1);
+  width: 20px;
+  height: 20px;
 }
 
-.orders-page  .order-info-box .order-user-name {
-  margin-top: 10px;
-  font-family: "Commissioner";
+.orders-page .order-info-box .order-user-name {
+  margin-top: 15px;
+  font-family: "Commissioner", sans-serif;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 36px;
   letter-spacing: 0%;
   text-align: center;
-  color: rgba(8, 9, 13, 1);
+  color: #2d3748;
 }
 
-.orders-page  .order-info-box .order-user-prof {
-  font-family: "Commissioner";
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 36px;
-  letter-spacing: 0%;
+.orders-page .order-info-box .order-user-prof {
+  font-family: "Commissioner", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.5px;
   text-align: center;
-  color: rgba(161, 161, 161, 1);
+  text-transform: uppercase;
+  color: #667eea;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  padding: 5px 20px;
+  border-radius: 20px;
+  margin-top: 8px;
 }
 
-.orders-page  .order-info-box .order-user-address {
+.orders-page .order-info-box .order-user-address {
   width: 90%;
   display: flex;
   flex-direction: row;
+  align-items: center;
+  padding: 15px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  border-radius: 12px;
+  gap: 10px;
 }
 
-.orders-page  .order-info-box .order-user-address span {
-  font-family: "DM Sans";
-  font-size: 16px;
-  font-weight: 400;
+.orders-page .order-info-box .order-user-address svg {
+  color: #667eea;
+  font-size: 20px;
+}
+
+.orders-page .order-info-box .order-user-address span {
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 24px;
   letter-spacing: 0%;
-  text-align: center;
-  color: rgba(0, 0, 0, 1);
+  text-align: left;
+  color: #4a5568;
 }
 
 .orders-page .order-right .order-payment-box {
@@ -125,20 +168,38 @@
   display: flex;
   flex-direction: column;
   margin-bottom: 200px;
-  border-radius: 16px;
-  box-shadow: 14px 14px 4px 0px rgba(188, 188, 191, 1),inset 0px 0px 9px 14px rgba(211, 211, 231, 1),inset 0px 4px 16px 0px rgba(242, 189, 87, 0.04);
-  background: rgba(248, 248, 254, 1);
+  padding: 30px 20px;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+  background: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.orders-page .order-right .order-payment-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
 }
 
 .orders-page .order-right .order-payment-box .payment-details {
   width: 300px;
-  height: 40px;
+  height: 50px;
   margin-top: 10px;
   margin-left: 20px;
   box-sizing: border-box;
-  border: 1px solid rgba(180, 170, 170, 1);
-  border-radius: 5px;
-  background: rgba(245, 245, 245, 1);
+  border: 2px solid #e2e8f0;
+  border-left: 4px solid #667eea;
+  border-radius: 10px;
+  background: #f7fafc;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  transition: all 0.3s ease;
+}
+
+.orders-page .order-right .order-payment-box .payment-details:hover {
+  border-color: #667eea;
+  background: #edf2f7;
+  transform: translateX(5px);
 }
 
 .orders-page .order-right .order-payment-box .payment-first {
@@ -146,13 +207,13 @@
 }
 
 .orders-page .order-right .order-payment-box .payment-details span {
-  font-family: "Commissioner";
+  font-family: "Commissioner", sans-serif;
   font-size: 15px;
-  font-weight: 500;
-  line-height: 36px;
-  letter-spacing: 0%;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.5px;
   text-align: left;
-  color: rgba(119, 119, 119, 1);
+  color: #4a5568;
 }
 
 .orders-page .order-right .order-payment-box .payment-cvv {
@@ -165,21 +226,33 @@
   margin-top: 10px;
   margin-left: 20px;
   gap: 10px;
-  font-family: "Commissioner";
+  font-family: "Commissioner", sans-serif;
   font-size: 15px;
-  font-weight: 500;
-  line-height: 36px;
-  letter-spacing: 0%;
-  text-align: left;
-  color: rgba(119, 119, 119, 1);
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  color: #4a5568;
 }
 
 .orders-page .order-right .order-payment-box .payment-cvv div {
   width: 145px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
-  border: 1px solid rgba(180, 170, 170, 1);
-  border-radius: 5px;
-  background: rgba(245, 245, 245, 1);
+  border: 2px solid #e2e8f0;
+  border-left: 4px solid #667eea;
+  border-radius: 10px;
+  background: #f7fafc;
+  transition: all 0.3s ease;
+}
+
+.orders-page .order-right .order-payment-box .payment-cvv div:hover {
+  border-color: #667eea;
+  background: #edf2f7;
+  transform: scale(1.02);
 }
 
 .orders-page .order-right .order-payment-box .payment-card-icons {
@@ -187,27 +260,122 @@
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  margin-top: 60px;
-  margin-bottom: 30px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  padding-top: 30px;
+  border-top: 2px dashed #e2e8f0;
+  gap: 20px;
 }
 
 .orders-page .order-right .order-payment-box .payment-card-icons div {
-  margin-right: 30px;
+  margin-right: 0;
+  transition: transform 0.3s ease;
 }
 
+.orders-page .order-right .order-payment-box .payment-card-icons div:hover {
+  transform: translateY(-5px);
+}
+
+.orders-page .order-right .order-payment-box .payment-card-icons img {
+  height: 32px;
+  filter: grayscale(30%);
+  transition: filter 0.3s ease;
+}
+
+.orders-page .order-right .order-payment-box .payment-card-icons img:hover {
+  filter: grayscale(0%);
+}
 
 .orders-page .order-left .order-nav-frame {
   width: 100%;
-  height: 60px;
+  height: auto;
   display: flex;
   flex-direction: row;
   justify-content: center;
-  border: 1px solid #f8f8ff;
+  border: none;
+  margin-bottom: 30px;
+  background: #f7fafc;
+  padding: 8px;
+  border-radius: 50px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .orders-page .order-left .order-nav-frame .table-list {
   display: flex;
   justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.orders-page .order-left .order-nav-frame .table-list .MuiTabs-indicator {
+  display: none;
+}
+
+.orders-page .order-left .order-nav-frame .table-list .MuiTab-root {
+  font-family: "Commissioner", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 50px;
+  padding: 12px 24px;
+  min-height: 48px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.orders-page .order-left .order-nav-frame .table-list .MuiTab-root::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  border-radius: 50px;
+}
+
+.orders-page .order-left .order-nav-frame .table-list .MuiTab-root:hover {
+  color: #667eea;
+  transform: translateY(-2px);
+}
+
+.orders-page .order-left .order-nav-frame .table-list .MuiTab-root:hover::before {
+  opacity: 0.1;
+}
+
+.orders-page .order-left .order-nav-frame .table-list .MuiTab-root.Mui-selected {
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px);
+}
+
+.orders-page .order-left .order-nav-frame .table-list .MuiTab-root.Mui-selected::before {
+  opacity: 1;
+}
+
+/* Alternative pill-shaped tab style */
+.orders-page .order-left .order-nav-frame.pill-style {
+  background: white;
+  border: 2px solid #e2e8f0;
+  padding: 6px;
+}
+
+.orders-page .order-left .order-nav-frame.pill-style .MuiTab-root {
+  border-radius: 25px;
+  margin: 0 4px;
+}
+
+.orders-page .order-left .order-nav-frame.pill-style .MuiTab-root.Mui-selected {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 3px 15px rgba(102, 126, 234, 0.3);
 }
 
 .orders-page .order-main-content {
@@ -216,14 +384,23 @@
 }
 
 .orders-page .order-main-content .order-main-box .order-box-scroll::-webkit-scrollbar {
-  width: 7px;
+  width: 8px;
+}
+
+.orders-page .order-main-content .order-main-box .order-box-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
 }
 
 .orders-page .order-main-content .order-main-box .order-box-scroll::-webkit-scrollbar-thumb {
-  background-color: #8989db;
-  border-radius: 5px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+  transition: background 0.3s ease;
 }
 
+.orders-page .order-main-content .order-main-box .order-box-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46a0 100%);
+}
 
 /* PAUSED ORDERS */
 
@@ -232,163 +409,302 @@
   width: 100%;
   height: auto;
   margin-bottom: 25px;
+  padding: 25px;
   border-radius: 16px;
-  box-shadow: -13px 16px 4px  rgba(186, 186, 191, 1),inset 0px 4px 10px 9px rgba(211, 211, 231, 1),inset 0px -3px 20px 11px #f2bd570a;
-  background: rgba(248, 248, 254, 1);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  background: #f7fafc;
   display: flex;
   flex-direction: column;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.orders-page .order-main-box:hover {
+  border-color: #667eea;
+  box-shadow: 0 15px 45px rgba(102, 126, 234, 0.2);
+  transform: translateY(-3px);
 }
 
 .order-box-scroll {
-  margin-top: 25px;
-  overflow: hidden;
+  margin-top: 10px;
+  overflow-y: auto;
+  max-height: 400px;
   width: 100%;
+  padding-right: 10px;
 }
 
 .orders-page .order-box-scroll .orders-name-price {
   position: relative;
-  height: 47px;
-  margin-top: 5px;
-  margin-left: 50px;
+  height: auto;
+  min-height: 70px;
+  margin-top: 10px;
+  margin-left: 0;
+  padding: 15px 20px;
   display: flex;
   flex-direction: row;
   align-items: center;
+  background: white;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+}
+
+.orders-page .order-box-scroll .orders-name-price:hover {
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
+  transform: translateX(8px);
 }
 
 .orders-page .order-box-scroll .orders-name-price .order-dish-img {
   position: relative;
-  width: 50px;
-  height: 47px;
-  border-radius: 29px;
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
   background-size: cover;
+  object-fit: cover;
+  border: 3px solid #667eea;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
 }
 
 .orders-page .order-box-scroll .orders-name-price .title-dish {
   position: relative;
   width: 260px;
-  height: 36px;
+  height: auto;
   margin-left: 20px;
-  font-family: "Commissioner";
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 36px;
+  font-family: "Commissioner", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
   letter-spacing: 0%;
   text-align: left;
-  color: rgba(0, 0, 0, 1);
+  color: #2d3748;
 }
 
 .orders-page .order-box-scroll .orders-name-price .price-box {
   position: relative;
-  max-width: 170px;
+  max-width: 200px;
   height: 100%;
-  margin-left: 150px;
+  margin-left: auto;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .orders-page .order-box-scroll .orders-name-price .price-box p {
-  font-family: "Poppins";
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 27px;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
   letter-spacing: 0%;
   text-align: center;
-  color: rgba(38, 38, 38, 0.88);
+  color: #4a5568;
+  margin: 0;
+}
+
+.orders-page .order-box-scroll .orders-name-price .price-box img {
+  width: 16px;
+  height: 16px;
+  opacity: 0.6;
 }
 
 .orders-page .order-main-content .order-main-box .total-price-box {
   position: relative;
   width: auto;
   height: auto;
-  margin: 10px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-sizing: border-box;
-  border-radius: 5px;
-  overflow: hidden;
-}
-
-.orders-page .order-main-content .orders-name-price p {
-  font-family: "Commissioner";
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 36px;
-  letter-spacing: 0%;
-  text-align: left;
-  color: rgba(0, 0, 0, 1);
-}
-
-
-.orders-page .order-main-content .order-main-box .cancel-button {
-  max-height: 40px;
-  border-radius: 10px;
-  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
-  background-color: #d2b68c;
-}
-
-.orders-page .order-main-content .order-main-box .pay-button {
-  max-height: 40px;
-  border-radius: 10px;
-  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
-  background-color: #70b45b;
-  color: white;
-}
-
-.orders-page .order-main-content .order-main-box .box-total {
-  position: relative;
-  max-width: 535px;
-  height: 100%;
+  margin: 20px 10px 10px 10px;
+  padding-top: 20px;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  border-top: 2px dashed #cbd5e0;
+  overflow: hidden;
+}
+
+.orders-page .order-main-content .orders-name-price p {
+  font-family: "Commissioner", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0%;
+  text-align: left;
+  color: #4a5568;
+}
+
+.orders-page .order-main-content .order-main-box .cancel-button {
+  max-height: 42px;
+  padding: 10px 28px;
+  border-radius: 25px;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  font-weight: 600;
+  text-transform: none;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.orders-page .order-main-content .order-main-box .cancel-button:hover {
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #ff5555 0%, #dd4a5f 100%);
+}
+
+.orders-page .order-main-content .order-main-box .pay-button {
+  max-height: 42px;
+  padding: 10px 28px;
+  border-radius: 25px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: 600;
+  text-transform: none;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.orders-page .order-main-content .order-main-box .pay-button:hover {
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46a0 100%);
+}
+
+.orders-page .order-main-content .order-main-box .box-total {
+  position: relative;
+  max-width: 550px;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  flex-wrap: wrap;
 }
 
 .orders-page .order-main-content .order-main-box .box-total p {
-  color: rgb(50, 50, 50);
-  font-family: "Commissioner";
+  color: #4a5568;
+  font-family: "Commissioner", sans-serif;
   font-size: 14px;
-  font-weight: 500;
-  line-height: 36px;
+  font-weight: 600;
+  line-height: 24px;
   letter-spacing: 0%;
   text-align: center;
+  margin: 0;
+}
+
+.orders-page .order-main-content .order-main-box .box-total img {
+  width: 16px;
+  height: 16px;
+  opacity: 0.6;
 }
 
 .orders-page .order-main-content .order-main-box .buttons {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-evenly;
-  gap: 40px;
+  justify-content: flex-end;
+  gap: 15px;
 }
 
 .orders-page .total-price-box .buttons .data-compl {
-  font-family: "Commissioner";
+  font-family: "Commissioner", sans-serif;
   font-size: 14px;
-  font-weight: 400;
-  line-height: 17px;
+  font-weight: 600;
+  line-height: 20px;
   text-align: left;
-  color: rgb(75, 75, 75);
+  color: #667eea;
+  padding: 8px 15px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border-radius: 20px;
 }
 
 .orders-page .total-price-box .buttons .verify-button {
-  width: 138.94px;
-  height: 36px;
-  border-radius: 10px;
-  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
-  color: #FFFFFF;
-  background: #3A87CB;
-  color: rgba(255, 255, 255, 1);
-  font-family: "Commissioner";
-  font-size: 12px;
+  width: auto;
+  min-width: 150px;
+  height: 42px;
+  padding: 10px 28px;
+  border-radius: 25px;
+  box-shadow: 0 4px 15px rgba(81, 207, 102, 0.3);
+  background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+  color: white;
+  font-family: "Commissioner", sans-serif;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 17px;
-  letter-spacing: 0%;
+  line-height: 20px;
+  letter-spacing: 0.5px;
   text-align: center;
+  text-transform: none;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.orders-page .total-price-box .buttons .verify-button:hover {
+  box-shadow: 0 6px 20px rgba(81, 207, 102, 0.4);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #40c057 0%, #2f9e44 100%);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1200px) {
+  .orders-page .order-container {
+    flex-direction: column;
+    align-items: center;
   }
+
+  .orders-page .order-container .order-left {
+    width: 100%;
+    max-width: 860px;
+  }
+
+  .orders-page .order-container .order-right {
+    width: 100%;
+    max-width: 860px;
+    margin-left: 0;
+    margin-top: 30px;
+  }
+
+  .orders-page .order-right .order-info-box,
+  .orders-page .order-right .order-payment-box {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .orders-page {
+    padding: 20px 0;
+  }
+
+  .orders-page .order-container .order-left {
+    padding: 20px;
+  }
+
+  .orders-page .order-box-scroll .orders-name-price {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    height: auto;
+  }
+
+  .orders-page .order-box-scroll .orders-name-price .price-box {
+    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+
+  .orders-page .order-main-content .order-main-box .buttons {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .orders-page .order-main-content .order-main-box .cancel-button,
+  .orders-page .order-main-content .order-main-box .pay-button,
+  .orders-page .total-price-box .buttons .verify-button {
+    width: 100%;
+  }
+}

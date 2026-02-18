@@ -5,15 +5,15 @@ const selectOrdersPage = (state: AppRootState) => state.ordersPage;
 
 export const retrievePausedOrders = createSelector(
   selectOrdersPage, 
-  (ProductsPage: OrdersPageState) => ProductsPage.pausedOrders
+  (CoursesPage: OrdersPageState) => CoursesPage.pausedOrders
 );
 
 export const retrieveProcessOrders = createSelector(
   selectOrdersPage, 
-  (ProductsPage: OrdersPageState) => ProductsPage.processOrders
+  (CoursesPage: OrdersPageState) => CoursesPage.processOrders
 );
 
 export const retrieveFinishedOrders = createSelector(
   selectOrdersPage,
-  (ProductsPage: OrdersPageState) => ProductsPage.finishedOrders
+  (CoursesPage: OrdersPageState) => CoursesPage.finishedOrders
 );

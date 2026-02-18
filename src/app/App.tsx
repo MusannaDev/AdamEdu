@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import {  Route, Switch, useLocation } from "react-router-dom";
+import { Route, Switch, useLocation } from "react-router-dom";
 import HomePage from "./screens/homePage";
 import UserPage from "./screens/usersPage";
 import OrdersPage from "./screens/ordersPage";
@@ -20,15 +20,16 @@ import "../css/footer.css";
 import CoursesPage from "./screens/coursesPage";
 import EventsPage from "./screens/eventsPage/events";
 import Events from "./screens/eventsPage/events";
+import ContactPage from "./screens/contactPage";
 
 
 function App() {
   const location = useLocation();
   const { setAuthMember } = useGlobals();
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll, } = useBasket();
-  const [ signupOpen, setSignupOpen ] = useState<boolean>(false);
-  const [ loginOpen, setLoginOpen ] = useState<boolean>(false);
-  const [ anchorEl, setAnchorEl ] = useState<HTMLElement | null>(null)
+  const [signupOpen, setSignupOpen] = useState<boolean>(false);
+  const [loginOpen, setLoginOpen] = useState<boolean>(false);
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
 
 
   /* HANDLERS */
@@ -40,78 +41,86 @@ function App() {
   };
   const hanldeCloseLogout = () => setAnchorEl(null);
   const handleLogoutRequest = async () => {
-    try{
+    try {
       const member = new MemberService();
       await member.logout();
 
       await sweetTopSuccessAlert("success", 700);
       setAuthMember(null);
-    } catch(err) {
+    } catch (err) {
       console.log(err);
       sweetErrorHandling(Messages.error1);
     }
   };
 
-  return(
+  return (
     <>
-        {location.pathname === "/" ? (
-          <HomeNavbar 
-            cartItems={cartItems} 
-            onAdd={onAdd}
-            onRemove={onRemove}
-            onDelete={onDelete}
-            onDeleteAll={onDeleteAll}
-            setSignupOpen={setSignupOpen}
-            setLoginOpen={setLoginOpen}
-            anchorEl={anchorEl}
-            handleLogoutClick={handleLogoutClick}
-            hanldeCloseLogout={hanldeCloseLogout}
-            handleLogoutRequest={handleLogoutRequest}
-           /> 
-        ) : ( 
-          <OtherNavbar 
-            cartItems={cartItems} 
-            onAdd={onAdd}
-            onRemove={onRemove}
-            onDelete={onDelete}
-            onDeleteAll={onDeleteAll}
-            setSignupOpen={setSignupOpen}
-            setLoginOpen={setLoginOpen}
-            anchorEl={anchorEl}
-            handleLogoutClick={handleLogoutClick}
-            hanldeCloseLogout={hanldeCloseLogout}
-            handleLogoutRequest={handleLogoutRequest}
-          />
-        )}
-        <Switch>
-          <Route path="/courses">
-            <CoursesPage onAdd={onAdd} />
-          </Route>
-          
-          <Route path="/events">
-            <Events />
-          </Route>
-          <Route path="/orders">
-            <OrdersPage />
-          </Route>
-          <Route path="/member-page">
-            <UserPage />
-          </Route>
-          <Route path="/help">
-            <HelpPage />
-          </Route>
-          <Route path="/">
-            <HomePage />
-          </Route>
-        </Switch>
-        <Footer />
-
-        <AuthenticationModal
-          signupOpen={signupOpen}
-          loginOpen={loginOpen}
-          handleSignupClose={handleSignupClose}
-          handleLoginClose={handleLoginClose}
+      {location.pathname === "/" ? (
+        <HomeNavbar
+          cartItems={cartItems}
+          onAdd={onAdd}
+          onRemove={onRemove}
+          onDelete={onDelete}
+          onDeleteAll={onDeleteAll}
+          setSignupOpen={setSignupOpen}
+          setLoginOpen={setLoginOpen}
+          anchorEl={anchorEl}
+          handleLogoutClick={handleLogoutClick}
+          hanldeCloseLogout={hanldeCloseLogout}
+          handleLogoutRequest={handleLogoutRequest}
         />
+      ) : (
+        <OtherNavbar
+          cartItems={cartItems}
+          onAdd={onAdd}
+          onRemove={onRemove}
+          onDelete={onDelete}
+          onDeleteAll={onDeleteAll}
+          setSignupOpen={setSignupOpen}
+          setLoginOpen={setLoginOpen}
+          anchorEl={anchorEl}
+          handleLogoutClick={handleLogoutClick}
+          hanldeCloseLogout={hanldeCloseLogout}
+          handleLogoutRequest={handleLogoutRequest}
+        />
+      )}
+      <Switch>
+        <Route path="/courses">
+          <CoursesPage onAdd={onAdd} />
+        </Route>
+
+        <Route path="/events">
+          <Events />
+        </Route>
+
+        <Route path="/orders">
+          <OrdersPage />
+        </Route>
+
+        <Route path="/member-page">
+          <UserPage />
+        </Route>
+
+        <Route path="/help">
+          <HelpPage />
+        </Route>
+
+        <Route path="/contact">
+          <ContactPage />
+        </Route>
+
+        <Route path="/">
+          <HomePage />
+        </Route>
+      </Switch>
+      <Footer />
+
+      <AuthenticationModal
+        signupOpen={signupOpen}
+        loginOpen={loginOpen}
+        handleSignupClose={handleSignupClose}
+        handleLoginClose={handleLoginClose}
+      />
     </>
   );
 }

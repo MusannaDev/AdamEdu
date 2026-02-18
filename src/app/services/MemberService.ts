@@ -26,7 +26,7 @@ class MemberService {
     try{
       const url = this.path + "/member/admin";
       const result = await axios.get(url);
-      console.log("getadmin:", result);
+      console.log("getAdmin:", result);
       
       const admin: Member = result.data
       return admin;

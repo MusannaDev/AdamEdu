@@ -3,7 +3,7 @@
 .container {
   width: 100%;
   height: 1300px;
-  background-color: #ffffff;
+  background: linear-gradient(135deg, #cbe2ff, #ffffff);
   padding: 2rem 1rem;
   display: flex;
   flex-direction: row;
@@ -14,6 +14,7 @@
 .contentWrapper {
   max-width: 80rem;
   margin: 0 auto;
+  background: linear-gradient(135deg, #cbe2ff, #ffffff);
 }
 
 /* Grid Layout */

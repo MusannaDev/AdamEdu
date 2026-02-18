@@ -16,7 +16,8 @@ class OrderService {
         return {
           itemQuantity: cartItem.quantity,
           itemPrice: cartItem.price,
-          productId: cartItem._id,
+          courseId: cartItem._id,
+          productId: cartItem._id
         }
       })
       const url = `${this.path}/order/create`;

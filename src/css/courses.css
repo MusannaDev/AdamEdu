@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   height: auto;
-  background: #f8f8ff;
+  background: linear-gradient(135deg, #cbe2ff, #ffffff);
 }
 
 /* =================================================================
@@ -11,7 +11,7 @@
 
 .course-page {
   width: 100%;
-  background-color: #ffffff; /* Or #f4f6f8 for a light grey background */
+  background: linear-gradient(135deg, #cbe2ff, #ffffff);
   padding-top: 20px;
   padding-bottom: 40px;
 }

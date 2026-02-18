@@ -1,337 +1,543 @@
-.user-page {
-	width: 100%;
-	height: auto;
-	display: flex;
-	background: #f8f8ff;
+/* ============================================
+   PRIMARY COLOR VARIABLES
+   ============================================ */
+:root {
+  --primary-color: #FDB714;
+  --primary-dark: #E5A000;
+  --primary-light: #FFCE5C;
+  --primary-lighter: #FFF4D6;
+  --primary-shadow: rgba(253, 183, 20, 0.2);
+  
+  --text-dark: #1f2937;
+  --text-medium: #4b5563;
+  --text-light: #6b7280;
+  --bg-light: #f9fafb;
+  --white: #ffffff;
+  --border-light: #e5e7eb;
 }
 
-.user-page .css-heg063-MuiTabs-flexContainer {
-	flex-direction: column;
+/* ============================================
+   USER PAGE LAYOUT - NEW DESIGN
+   ============================================ */
+.user-page-modern-new {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+  padding: 40px 0;
 }
 
-.user-page .css-mn3ro6-MuiTabs-indicator {
-	height: 0px;
-	width: 0px;
+.user-page-wrapper-new {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-.user-page .css-1ujnqem-MuiTabs-root {
-	width: 100%;
+/* ============================================
+   LEFT SECTION - SETTINGS CARD
+   ============================================ */
+.user-page-left-new {
+  width: 100%;
 }
 
-.user-page .my-page-frame {
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: row;
-	padding: 50px 0 50px 0;
+.settings-card-new {
+  background: var(--white);
+  border-radius: 24px;
+  border: 3px solid var(--primary-color);
+  box-shadow: 0 12px 40px var(--primary-shadow);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.my-page-frame .my-page-left {
-	width: 70%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.settings-card-new:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 50px var(--primary-shadow);
 }
 
-.my-page-left .menu-name {
-	width: 100%;
-	height: 70px;
-	display: flex;
-	justify-content: center;
-	border-bottom: 1px solid #f8f8ff;
-	font-family: 'Poppins';
-	font-style: normal;
-	font-weight: 600;
-	font-size: 45px;
-	color: #f8f8ff;
+.settings-header-new {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 40px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
 }
 
-.my-page-left .menu-content {
-	margin-top: 10px;
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.header-icon-new {
+  color: var(--white);
+  font-size: 32px;
 }
 
-.my-page-left .write-content {
-	margin-top: 10px;
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.settings-title-new {
+  color: var(--white);
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
-.user-page .menu-content .post-content {
-	margin-top: 10px;
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.divider-primary {
+  border-color: var(--primary-color);
+  border-width: 2px;
 }
 
-.my-page-frame .my-page-right {
-	margin-left: 30px;
-	width: 30%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.settings-content-new {
+  padding: 40px;
 }
 
-.user-page .order-info-box {
-	position: relative;
-	padding: 20px;
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	background: #f6f2ff;
-	box-shadow: 15px 14px 4px rgba(0, 0, 0, 0.25), inset -1px 0px 16px 13px rgb(24 23 112 / 20%);
-	border-radius: 16px;
+/* ============================================
+   SETTINGS CONTAINER
+   ============================================ */
+.settings-container-new {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 
-.user-page .order-info-box .settings-btn {
-	position: absolute;
-	top: 6%;
-	right: 19%;
-	cursor: pointer;
+/* ============================================
+   IMAGE UPLOAD SECTION
+   ============================================ */
+.settings-image-section-new {
+  width: 100%;
 }
 
-.user-page .order-info-box .order-user-img {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+.image-upload-card-new {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+  background: linear-gradient(135deg, var(--primary-lighter) 0%, #e0e7ff 100%);
+  border-radius: 20px;
+  border: 2px solid var(--primary-color);
+  transition: all 0.3s ease;
 }
 
-.user-page .order-info-box .order-user-img .order-user-avatar {
-	width: 150px;
-	height: 150px;
-	filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
-	border-radius: 37px;
+.image-upload-card-new:hover {
+  border-color: var(--primary-dark);
+  box-shadow: 0 8px 28px var(--primary-shadow);
 }
 
-.user-page .order-info-box .order-user-icon-box {
-	position: absolute;
-	padding: 5px;
-	width: 37px;
-	height: 37px;
-	top: 81%;
-	right: 0;
-	display: flex;
-	background: rgb(209 209 209 / 33%);
-	border-radius: 37px;
+.avatar-wrapper-new {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.user-page .order-info-box .order-user-name {
-	margin-top: 10px;
-	font-family: 'Commissioner';
-	font-style: normal;
-	font-weight: 500;
-	font-size: 28px;
-	line-height: 36px;
-	color: #08090d;
+.profile-avatar-new {
+  border: 4px solid var(--primary-color) !important;
+  box-shadow: 0 8px 24px var(--primary-shadow) !important;
+  transition: all 0.3s ease;
 }
 
-.user-page .order-info-box .order-user-prof {
-	font-family: 'Commissioner';
-	font-style: normal;
-	font-weight: 500;
-	font-size: 20px;
-	line-height: 36px;
-	color: #a1a1a1;
+.profile-avatar-new:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 32px var(--primary-shadow) !important;
 }
 
-.user-page .order-info-box .user-media-box {
-	margin-top: 10px;
-	width: 60%;
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
+.camera-button-new {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
 }
 
-.user-page .order-info-box .user-desc {
-	margin-top: 30px;
-	width: 90%;
-	display: flex;
-	justify-content: center;
-	font-family: 'DM Sans';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 16px;
-	line-height: 24px;
-	color: #616164;
+.upload-info-new {
+  text-align: center;
 }
 
-.user-page .order-info-box .css-1e3kzd4-MuiButtonBase-root-MuiButton-root {
-	margin-top: 15px;
-	min-width: 90%;
-	height: 44px;
-	text-transform: capitalize;
-	font-style: normal;
-	font-weight: 600;
-	font-size: 25px;
-	line-height: 38px;
-	color: #f8f8ff;
+.upload-title-new {
+  color: var(--primary-dark);
+  font-weight: 700;
+  margin-bottom: 8px;
 }
 
-.user-page .menu-box img {
-	width: 25px;
+.upload-subtitle-new {
+  color: var(--text-medium);
+  font-size: 14px;
 }
 
-.user-page .menu-box span {
-	margin-left: 30px;
-	font-family: 'Poppins';
-	font-style: normal;
-	font-weight: 600;
-	font-size: 25px;
-	line-height: 38px;
-	color: #000000;
+/* ============================================
+   FORM SECTION
+   ============================================ */
+.settings-form-section-new {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
-.user-page .settings {
-	width: 95%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.form-group-new {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.user-page .settings .input-frame {
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
+.form-label-new {
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.3px;
 }
 
-.user-page .settings .short-input {
-	width: 49%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.form-row-new {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
 }
 
-.user-page .settings .long-input {
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
-}
-.user-page .settings .spec-label {
-	font-family: 'Source Serif Pro';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 16px;
-	line-height: 25px;
-	color: #f8f8ff;
+.modern-input-new,
+.modern-textarea-new {
+  transition: all 0.3s ease;
 }
 
-.user-page .settings .spec-input {
-	position: relative;
-	margin-top: 10px;
-	padding-left: 20px;
-	width: 100%;
-	height: 54px;
-	border: none;
-	background: #f7f7f7;
-	box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-	border-radius: 5px;
-	font-family: 'GT Walsheim Pro';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 15px;
-	line-height: 26px;
-	color: #4f547b;
+.modern-input-new:hover,
+.modern-textarea-new:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--primary-shadow);
 }
 
-.user-page .settings .spec-textarea {
-	position: relative;
-	margin-top: 10px;
-	padding: 20px;
-	width: 100%;
-	height: 200px;
-	border: none;
-	background: #f7f7f7;
-	box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-	border-radius: 5px;
-	font-family: 'GT Walsheim Pro';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 15px;
-	line-height: 26px;
-	color: #4f547b;
+/* ============================================
+   FORM ACTIONS
+   ============================================ */
+.form-actions-new {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
 }
 
-.user-page .settings .member-media-frame {
-	margin-top: 25px;
-	position: relative;
-	padding: 10px;
-	width: 100%;
-	height: auto;
-	display: flex;
-	border-radius: 5px;
+.save-button-new {
+  min-width: 200px;
 }
 
-.user-page .settings .member-media-frame .mb-image {
-	width: 100px;
-	height: 100px;
-	border-radius: 50%;
+/* ============================================
+   RIGHT SECTION - PROFILE PREVIEW
+   ============================================ */
+.user-page-right-new {
+  width: 100%;
 }
 
-.user-page .settings .media_change-box {
-	position: relative;
-	margin-left: 20px;
-	width: auto;
-	height: 100%;
-	display: flex;
-	flex-direction: column;
+.profile-preview-card-new {
+  background: var(--white);
+  border-radius: 24px;
+  border: 3px solid var(--primary-color);
+  box-shadow: 0 12px 40px var(--primary-shadow);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.user-page .settings .media-change-box span {
-	font-family: 'GT Walsheim Pro';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 16px;
-	line-height: 18px;
-	color: #140342;
+.profile-preview-card-new:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 50px var(--primary-shadow);
 }
 
-.user-page .settings .media-change-box p {
-	margin: 10px 0px 14px 0px;
-	font-family: 'GT Walsheim Pro';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 14px;
-	line-height: 16px;
-	color: #4f547b;
+.profile-header-bg-new {
+  height: 180px;
+  position: relative;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
 }
 
-.user-page .settings .up-del-box {
-	position: relative;
-	width: 37px;
-	height: 37px;
-	display: flex;
-	background: #cbcbcb;
-	border-radius: 8px;
-	justify-content: center;
-	align-items: center;
+.gradient-overlay-new {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.1) 100%);
 }
 
-.user-page .settings .up-del-box input {
-	position: absolute;
-	width: 20px;
-	height: 16px;
-	padding: 0;
-	background: red;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	border: 0;
+.profile-content-new {
+  padding: 0 32px 32px;
 }
 
-.user-page .settings .save-box {
-	display: flex;
-	justify-content: flex-end;
-	margin-top: 25px;
+/* ============================================
+   AVATAR SECTION IN PREVIEW
+   ============================================ */
+.profile-avatar-section-new {
+  display: flex;
+  justify-content: center;
+  margin-top: -80px;
+  margin-bottom: 24px;
+}
+
+.avatar-container-new {
+  position: relative;
+}
+
+.profile-avatar-img-new {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 5px solid var(--white);
+  box-shadow: 0 12px 32px var(--primary-shadow);
+  object-fit: cover;
+  transition: all 0.3s ease;
+}
+
+.profile-avatar-img-new:hover {
+  transform: scale(1.05);
+  box-shadow: 0 16px 40px var(--primary-shadow);
+}
+
+.avatar-badge-new {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  background: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--primary-color);
+  box-shadow: 0 4px 12px var(--primary-shadow);
+}
+
+.badge-icon-new {
+  width: 24px;
+  height: 24px;
+}
+
+/* ============================================
+   PROFILE INFO
+   ============================================ */
+.profile-info-new {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.profile-name-new {
+  color: var(--text-dark);
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.profile-role-new {
+  color: var(--primary-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.profile-location-new {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--primary-lighter);
+  border-radius: 12px;
+  border: 2px solid var(--primary-color);
+  margin-top: 16px;
+  transition: all 0.3s ease;
+}
+
+.profile-location-new:hover {
+  background: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--primary-shadow);
+}
+
+.profile-location-new:hover .location-icon-new,
+.profile-location-new:hover .location-text-new {
+  color: var(--white);
+}
+
+.location-icon-new {
+  color: var(--primary-color);
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.location-text-new {
+  color: var(--primary-dark);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+/* ============================================
+   DIVIDER
+   ============================================ */
+.profile-divider-new {
+  margin: 28px 0;
+  border-color: var(--primary-color);
+  border-width: 1px;
+}
+
+/* ============================================
+   SOCIAL MEDIA SECTION
+   ============================================ */
+.social-media-section-new {
+  text-align: center;
+  margin: 28px 0;
+}
+
+.social-title-new {
+  color: var(--primary-dark);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.social-icons-new {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.social-icon-new {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.social-icon-new:hover {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 8px 20px var(--primary-shadow);
+}
+
+.facebook-new {
+  color: var(--primary-color);
+}
+
+.facebook-new:hover {
+  background: #1877f2;
+  color: var(--white);
+  border-color: #1877f2;
+}
+
+.instagram-new {
+  color: var(--primary-color);
+}
+
+.instagram-new:hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: var(--white);
+  border-color: #dc2743;
+}
+
+.telegram-new {
+  color: var(--primary-color);
+}
+
+.telegram-new:hover {
+  background: #0088cc;
+  color: var(--white);
+  border-color: #0088cc;
+}
+
+.youtube-new {
+  color: var(--primary-color);
+}
+
+.youtube-new:hover {
+  background: #ff0000;
+  color: var(--white);
+  border-color: #ff0000;
+}
+
+/* ============================================
+   DESCRIPTION SECTION
+   ============================================ */
+.profile-description-new {
+  margin: 28px 0;
+}
+
+.description-title-new {
+  color: var(--primary-dark);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.description-text-new {
+  color: var(--text-medium);
+  line-height: 1.8;
+  padding: 20px;
+  background: var(--primary-lighter);
+  border-radius: 16px;
+  border: 2px solid var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.description-text-new:hover {
+  background: var(--white);
+  box-shadow: 0 6px 20px var(--primary-shadow);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1200px) {
+  .user-page-wrapper-new {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .user-page-right-new {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .user-page-modern-new {
+    padding: 20px 0;
+  }
+
+  .user-page-wrapper-new {
+    gap: 24px;
+  }
+
+  .settings-header-new,
+  .settings-content-new {
+    padding: 24px;
+  }
+
+  .form-row-new {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .settings-title-new {
+    font-size: 1.5rem;
+  }
+
+  .profile-header-bg-new {
+    height: 140px;
+  }
+
+  .profile-avatar-img-new {
+    width: 120px;
+    height: 120px;
+  }
+
+  .profile-avatar-section-new {
+    margin-top: -60px;
+  }
+
+  .social-icons-new {
+    gap: 12px;
+  }
+
+  .social-icon-new {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-header-new,
+  .settings-content-new,
+  .profile-content-new {
+    padding: 20px;
+  }
+
+  .image-upload-card-new {
+    padding: 24px;
+  }
+
+  .profile-name-new {
+    font-size: 1.5rem;
+  }
+
+  .save-button-new {
+    width: 100%;
+  }
 }

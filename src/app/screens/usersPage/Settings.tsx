@@ -1,6 +1,6 @@
-import { Box } from "@mui/material";
-import CloudDownloadIcon from "@mui/icons-material/CloudDownload";
-import Button from "@mui/material/Button";
+import { Box, Typography, Avatar, IconButton, TextField, Button as MuiButton } from "@mui/material";
+import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
 import useGlobals from "../../hooks/useGlobal";
 import { useState } from "react";
 import { MemberUpdateInput } from "../../../lib/types/member";
@@ -8,6 +8,7 @@ import { T } from "../../../lib/types/common";
 import { sweetErrorHandling, sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 import { Messages, serverApi } from "../../../lib/config";
 import MemberService from "../../services/MemberService";
+import "../../../css/userPage.css"
 
 export function Settings() {
   const { authMember, setAuthMember } = useGlobals();
@@ -90,79 +91,223 @@ export function Settings() {
 
 
   return (
-    <Box className={"settings"}>
-      <Box className={"member-media-frame"}>
-        <img src={memberImage} className={"mb-image"} />
-        <div className={"media-change-box"}>
-          <span>Upload image</span>
-          <p>JPG, JPEG, PNG formats only!</p>
-          <div className={"up-del-box"}>
-            <Button 
+    <Box className="settings-container-new">
+      {/* IMAGE UPLOAD SECTION */}
+      <Box className="settings-image-section-new">
+        <Box className="image-upload-card-new">
+          <Box className="avatar-wrapper-new">
+            <Avatar
+              src={memberImage}
+              alt="Profile"
+              className="profile-avatar-new"
+              sx={{ 
+                width: 160, 
+                height: 160,
+                border: '4px solid var(--primary-color)',
+                boxShadow: '0 8px 24px rgba(37, 99, 235, 0.2)'
+              }}
+            />
+            <IconButton
+              className="camera-button-new"
               component="label"
-              onChange={handleImageViewer}
+              sx={{
+                position: 'absolute',
+                bottom: 8,
+                right: 8,
+                backgroundColor: 'var(--primary-color)',
+                color: 'white',
+                width: 48,
+                height: 48,
+                '&:hover': {
+                  backgroundColor: 'var(--primary-dark)',
+                  transform: 'scale(1.1)',
+                },
+                boxShadow: '0 4px 16px rgba(37, 99, 235, 0.4)',
+                transition: 'all 0.3s ease',
+              }}
             >
-              <CloudDownloadIcon />
-              <input type="file" hidden />
-            </Button>
-          </div>
-        </div>
+              <PhotoCameraIcon />
+              <input type="file" hidden onChange={handleImageViewer} />
+            </IconButton>
+          </Box>
+          
+          <Box className="upload-info-new">
+            <Typography variant="h6" className="upload-title-new">
+              Upload Profile Picture
+            </Typography>
+            <Typography variant="body2" className="upload-subtitle-new">
+              JPG, JPEG, PNG formats only
+            </Typography>
+          </Box>
+        </Box>
       </Box>
-      <Box className={"input-frame"}>
-        <div className={"long-input"}>
-          <label className={"spec-label"}>Username</label>
-          <input
-            className={"spec-input mb-nick"}
-            type="text"
-            placeholder={authMember?.memberNick}
-            value={memberUpdateInput.memberNick}
+
+      {/* FORM SECTION */}
+      <Box className="settings-form-section-new">
+        {/* USERNAME */}
+        <Box className="form-group-new">
+          <Typography variant="subtitle1" className="form-label-new">
+            Username
+          </Typography>
+          <TextField
+            fullWidth
+            variant="outlined"
+            placeholder="Enter your username"
+            value={memberUpdateInput.memberNick || ''}
             name="memberNick"
             onChange={memberNickHandler}
+            className="modern-input-new"
+            InputProps={{
+              sx: {
+                borderRadius: '16px',
+                backgroundColor: '#ffffff',
+                '& fieldset': {
+                  borderColor: 'var(--primary-color)',
+                  borderWidth: '2px',
+                },
+                '&:hover fieldset': {
+                  borderColor: 'var(--primary-dark)',
+                },
+                '&.Mui-focused fieldset': {
+                  borderColor: 'var(--primary-color)',
+                  borderWidth: '3px',
+                },
+              }
+            }}
           />
-        </div>
-      </Box>
-      <Box className={"input-frame"}>
-        <div className={"short-input"}>
-          <label className={"spec-label"}>Phone</label>
-          <input
-            className={"spec-input mb-phone"}
-            type="text"
-            placeholder={authMember?.memberPhone ? authMember.memberPhone : "no phone"}
-            value={memberUpdateInput.memberPhone}
-            name="memberPhone"
-            onChange={memberPhoneHandler}
-          />
-        </div>
-        <div className={"short-input"}>
-          <label className={"spec-label"}>Address</label>
-          <input
-            className={"spec-input  mb-address"}
-            type="text"
-            placeholder={authMember?.memberAddress ? authMember.memberAddress : "no address"}
-            value={memberUpdateInput.memberAddress}
-            name="memberAddress"
-            onChange={memberAddressHandler}
-          />
-        </div>
-      </Box>
-      <Box className={"input-frame"}>
-        <div className={"long-input"}>
-          <label className={"spec-label"}>Description</label>
-          <textarea
-            className={"spec-textarea mb-description"}
-            placeholder={authMember?.memberDesc
-                  ? authMember.memberDesc
-                  : "no decription"}
-            value={memberUpdateInput.memberDesc}
+        </Box>
+
+        {/* PHONE AND ADDRESS */}
+        <Box className="form-row-new">
+          <Box className="form-group-new">
+            <Typography variant="subtitle1" className="form-label-new">
+              Phone Number
+            </Typography>
+            <TextField
+              fullWidth
+              variant="outlined"
+              placeholder="Enter phone number"
+              value={memberUpdateInput.memberPhone || ''}
+              name="memberPhone"
+              onChange={memberPhoneHandler}
+              className="modern-input-new"
+              InputProps={{
+                sx: {
+                  borderRadius: '16px',
+                  backgroundColor: '#ffffff',
+                  '& fieldset': {
+                    borderColor: 'var(--primary-color)',
+                    borderWidth: '2px',
+                  },
+                  '&:hover fieldset': {
+                    borderColor: 'var(--primary-dark)',
+                  },
+                  '&.Mui-focused fieldset': {
+                    borderColor: 'var(--primary-color)',
+                    borderWidth: '3px',
+                  },
+                }
+              }}
+            />
+          </Box>
+
+          <Box className="form-group-new">
+            <Typography variant="subtitle1" className="form-label-new">
+              Address
+            </Typography>
+            <TextField
+              fullWidth
+              variant="outlined"
+              placeholder="Enter your address"
+              value={memberUpdateInput.memberAddress || ''}
+              name="memberAddress"
+              onChange={memberAddressHandler}
+              className="modern-input-new"
+              InputProps={{
+                sx: {
+                  borderRadius: '16px',
+                  backgroundColor: '#ffffff',
+                  '& fieldset': {
+                    borderColor: 'var(--primary-color)',
+                    borderWidth: '2px',
+                  },
+                  '&:hover fieldset': {
+                    borderColor: 'var(--primary-dark)',
+                  },
+                  '&.Mui-focused fieldset': {
+                    borderColor: 'var(--primary-color)',
+                    borderWidth: '3px',
+                  },
+                }
+              }}
+            />
+          </Box>
+        </Box>
+
+        {/* DESCRIPTION */}
+        <Box className="form-group-new">
+          <Typography variant="subtitle1" className="form-label-new">
+            About Me
+          </Typography>
+          <TextField
+            fullWidth
+            multiline
+            rows={5}
+            variant="outlined"
+            placeholder="Tell us about yourself..."
+            value={memberUpdateInput.memberDesc || ''}
             name="memberDesc"
             onChange={memberDescriptionHandler}
+            className="modern-textarea-new"
+            InputProps={{
+              sx: {
+                borderRadius: '16px',
+                backgroundColor: '#ffffff',
+                '& fieldset': {
+                  borderColor: 'var(--primary-color)',
+                  borderWidth: '2px',
+                },
+                '&:hover fieldset': {
+                  borderColor: 'var(--primary-dark)',
+                },
+                '&.Mui-focused fieldset': {
+                  borderColor: 'var(--primary-color)',
+                  borderWidth: '3px',
+                },
+              }
+            }}
           />
-        </div>
-      </Box>
-      <Box className={"save-box"}>
-        <Button 
-          variant={"contained"}
-          onClick={handleSubmitButton}
-        >Save</Button>
+        </Box>
+
+        {/* SAVE BUTTON */}
+        <Box className="form-actions-new">
+          <MuiButton
+            variant="contained"
+            color="primary"
+            size="large"
+            onClick={handleSubmitButton}
+            className="save-button-new"
+            sx={{
+              borderRadius: '16px',
+              padding: '14px 56px',
+              textTransform: 'none',
+              fontSize: '17px',
+              fontWeight: 700,
+              backgroundColor: 'var(--primary-color)',
+              border: '2px solid var(--primary-color)',
+              boxShadow: '0 6px 20px rgba(37, 99, 235, 0.4)',
+              '&:hover': {
+                backgroundColor: 'var(--primary-dark)',
+                borderColor: 'var(--primary-dark)',
+                boxShadow: '0 8px 28px rgba(37, 99, 235, 0.5)',
+                transform: 'translateY(-2px)',
+              },
+              transition: 'all 0.3s ease',
+            }}
+          >
+            Save Changes
+          </MuiButton>
+        </Box>
       </Box>
     </Box>
   );

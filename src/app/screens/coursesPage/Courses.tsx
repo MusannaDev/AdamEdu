@@ -20,7 +20,8 @@ import SearchIcon from "@mui/icons-material/Search";
 import TuneIcon from '@mui/icons-material/Tune'; // Filter icon
 import PeopleIcon from '@mui/icons-material/People';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
+import BookmarkIcon from '@mui/icons-material/Bookmark';
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useDispatch, useSelector } from "react-redux";
@@ -52,6 +53,7 @@ export default function Courses(props: CoursesProps) {
   const { setCourses } = actionDispatch(useDispatch());
   const { courses } = useSelector(coursesRetriever);
   const [isLoading, setIsLoading] = useState(true);
+  const [savedCourses, setSavedCourses] = useState<string[]>([]); // Saqlangan kurslar ID'lari
 
   const [courseSearch, setCourseSearch] = useState<CourseInquiry>({
     page: 1,
@@ -121,6 +123,35 @@ export default function Courses(props: CoursesProps) {
 
   const chooseCourseHandler = (id: string) => {
     history.push(`/courses/${id}`);
+  };
+
+  // Basket ga qo'shish / olib tashlash
+  const handleSaveToggle = (e: React.MouseEvent, course: Course) => {
+    e.stopPropagation(); // Card click'ini to'xtatish
+    
+    const isSaved = savedCourses.includes(course._id);
+    
+    if (isSaved) {
+      // Basketdan olib tashlash
+      setSavedCourses(savedCourses.filter(id => id !== course._id));
+      // Bu yerda basketdan olib tashlash logikasi
+      console.log("Removed from basket:", course._id);
+    } else {
+      // Basketga qo'shish
+      setSavedCourses([...savedCourses, course._id]);
+      
+      // CartItem yaratish va onAdd ga yuborish
+      const cartItem: CartItem = {
+        _id: course._id,
+        quantity: 1,
+        name: course.courseName,
+        price: course.coursePrice,
+        image: course.courseImages[0],
+      };
+      
+      onAdd(cartItem);
+      console.log("Added to basket:", course._id);
+    }
   };
 
   // Kategoriyalarni enum'dan olish
@@ -208,6 +239,7 @@ export default function Courses(props: CoursesProps) {
               {courses.length > 0 ? (
                 courses.map((course: Course) => {
                   const imagePath = `${serverApi}/${course.courseImages[0]}`;
+                  const isSaved = savedCourses.includes(course._id);
                   // Backend'dan keladigan ma'lumotlarga moslash kerak
                   const authorImage = "/path/to/default/author.jpg"; // Buni backend'dan olish kerak
 
@@ -260,9 +292,23 @@ export default function Courses(props: CoursesProps) {
                                 <AccessTimeIcon fontSize="small" />
                                 <Typography variant="body2">{course.courseVolume} Hours</Typography>
                             </Box>
-                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, cursor: 'pointer', '&:hover': { color: 'primary.main' } }}>
-                                <FavoriteBorderIcon fontSize="small" />
-                                <Typography variant="body2">Save</Typography>
+                             <Box 
+                               sx={{ 
+                                 display: 'flex', 
+                                 alignItems: 'center', 
+                                 gap: 0.5, 
+                                 cursor: 'pointer', 
+                                 color: isSaved ? 'primary.main' : 'text.secondary',
+                                 transition: 'all 0.3s ease',
+                                 '&:hover': { 
+                                   color: 'primary.main',
+                                   transform: 'scale(1.1)'
+                                 } 
+                               }}
+                               onClick={(e) => handleSaveToggle(e, course)}
+                             >
+                                {isSaved ? <BookmarkIcon fontSize="small" /> : <BookmarkBorderIcon fontSize="small" />}
+                                <Typography variant="body2">{isSaved ? 'Saved' : 'Save'}</Typography>
                             </Box>
                          </Stack>
                       </Box>
