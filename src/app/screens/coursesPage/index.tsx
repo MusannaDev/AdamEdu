@@ -12,7 +12,6 @@ interface CoursesPageProps {
  export default function CoursesPage(props: CoursesPageProps) {
   const { onAdd } = props;
   const courses = useRouteMatch();
-  console.log("courses:", courses);
 
   return (
     <div className={"courses-page"}>

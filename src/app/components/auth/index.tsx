@@ -8,7 +8,7 @@ import styled from "styled-components";
 import LoginIcon from "@mui/icons-material/Login";
 import { T } from "../../../lib/types/common";
 import { Messages } from "../../../lib/config";
-import { LoginInput, Member, MemberInput } from "../../../lib/types/member";
+import { LoginInput, MemberInput } from "../../../lib/types/member";
 import MemberService from "../../services/MemberService";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import useGlobals from "../../hooks/useGlobal";
@@ -54,17 +54,14 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   /** HANDLERS **/
 
   const handleUsername = (e: T) => {
-    console.log(e.target.value);
     setMemberNick(e.target.value)
   }
 
   const handlePhone = (e: T) => {
-    console.log(e.target.value);
     setMemberPhone(e.target.value)
   }
 
   const handlePassword = (e: T) => {
-    console.log(e.target.value);
     setMemberPassword(e.target.value)
   }
 
@@ -78,7 +75,6 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
 
   const handleSignupRequest = async() => {
     try{
-      console.log("inputs:", memberNick, memberPhone, memberPassword);
       const isFullfill = 
         memberNick !== "" && memberPhone !== "" && memberPassword !== "";
         if(!isFullfill) throw new Error(Messages.error3)
@@ -96,7 +92,6 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       setAuthMember(result)
       handleSignupClose();
     } catch(err) {
-      console.log(err);
       handleSignupClose();
       sweetErrorHandling(err).then()
     }
@@ -104,7 +99,6 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
 
   const handleLoginRequest = async() => {
     try{
-      console.log("inputs:", memberNick, memberPhone, memberPassword);
       const isFullfill = 
         memberNick !== "" && memberPassword !== "";
         if(!isFullfill) throw new Error(Messages.error3)
@@ -121,7 +115,6 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       setAuthMember(result)
       handleLoginClose();
     } catch(err) {
-      console.log(err);
       handleLoginClose();
       sweetErrorHandling(err).then()
     }

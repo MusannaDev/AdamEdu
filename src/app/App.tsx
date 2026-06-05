@@ -18,7 +18,6 @@ import "../css/app.css";
 import "../css/navbar.css";
 import "../css/footer.css";
 import CoursesPage from "./screens/coursesPage";
-import EventsPage from "./screens/eventsPage/events";
 import Events from "./screens/eventsPage/events";
 import ContactPage from "./screens/contactPage";
 
@@ -48,7 +47,6 @@ function App() {
       await sweetTopSuccessAlert("success", 700);
       setAuthMember(null);
     } catch (err) {
-      console.log(err);
       sweetErrorHandling(Messages.error1);
     }
   };
@@ -126,4 +124,3 @@ function App() {
 }
 
 export default App;
-

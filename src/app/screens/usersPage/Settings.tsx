@@ -1,5 +1,4 @@
 import { Box, Typography, Avatar, IconButton, TextField, Button as MuiButton } from "@mui/material";
-import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
 import useGlobals from "../../hooks/useGlobal";
 import { useState } from "react";
@@ -66,14 +65,12 @@ export function Settings() {
       setAuthMember(result);
       await sweetTopSmallSuccessAlert("Modified successfully!", 700);
     } catch(err) {
-      console.log(err);
       sweetErrorHandling(err).then();
     }
   }
 
   const handleImageViewer = (e: T) => {
     const file = e.target.files[0];
-    console.log("file:", file);
 
     const fileType = file.type,
       validateImageTypes = ["image/jpg", "image/jpeg", "image/png"];

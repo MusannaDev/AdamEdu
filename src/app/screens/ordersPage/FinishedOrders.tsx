@@ -27,7 +27,6 @@ export default function FinishedOrders() {
                 {order?.orderItems?.map((item: OrderItem) => {
                   // Null check va array check
                   if (!order.courseData || !Array.isArray(order.courseData)) {
-                    console.log("courseData mavjud emas yoki array emas:", order);
                     return null;
                   }
                   
@@ -35,7 +34,6 @@ export default function FinishedOrders() {
                   const itemId = item.courseId || item.productId;
                   
                   if (!itemId) {
-                    console.log("Item ID topilmadi:", item);
                     return null;
                   }
                   
@@ -44,12 +42,10 @@ export default function FinishedOrders() {
                   );
                   
                   if (!course) {
-                    console.log("Course topilmadi, ID:", itemId);
                     return null;
                   }
                   
                   if (!course.courseImages || !course.courseImages[0]) {
-                    console.log("Course images mavjud emas:", course);
                     return null;
                   }
                   

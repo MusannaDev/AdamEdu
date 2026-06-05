@@ -42,7 +42,7 @@ export default function HomePage() {
       .then(data => {
         setPopularCourses(data);
       })
-      .catch((err) => console.log(err));
+      .catch(() => undefined);
       
     // componentDidMount
     // Backend server data request => Data
@@ -52,7 +52,7 @@ export default function HomePage() {
       .then(data => {
         setTopUsers(data);
       })
-      .catch((err) => console.log(err));
+      .catch(() => undefined);
     // Slice: Data => Store
 
   }, [setPopularCourses, setTopUsers]);

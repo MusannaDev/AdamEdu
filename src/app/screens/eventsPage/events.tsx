@@ -17,7 +17,7 @@ const EVENTS: Event[] = [
   {
     id: 1,
     title: 'Building Effective Digital Learning Experiences',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop',
+    image: '../../img/education-center-banner.png',
     location: 'Seoul, South Korea',
     time: '08.00 - 11.30',
     description: 
@@ -26,7 +26,7 @@ const EVENTS: Event[] = [
   {
     id: 2,
     title: 'Modern Software Engineering with React & Node.js',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop',
+    image: '../../img/education-banner.png',
     location: 'Incheon, South Korea',
     time: '10.00 - 14.30',
     description:
@@ -35,7 +35,7 @@ const EVENTS: Event[] = [
   {
     id: 3,
     title: 'Conversational English for Professional Communication',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop',
+    image: '../../img/image-banner.png',
     location: 'California, United State',
     time: '08.00 - 11.30',
     description:
@@ -44,18 +44,18 @@ const EVENTS: Event[] = [
   {
     id: 4,
     title: 'Applied Mathematics for Problem Solving',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop',
-    location: 'California, United State',
-    time: '08.00 - 11.30',
+    image: '../../img/edu-banner.avif',
+    location: 'Busan, South Korea',
+    time: '17.00 - 21.30',
     description:
       'This session focuses on applying mathematical thinking to real-world problems, including optimization, probability, and logical reasoning.',
   },
   {
     id: 5,
     title: 'Climate Science and Environmental Sustainability',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop',
-    location: 'California, United State',
-    time: '08.00 - 11.30',
+    image: '../../img/books-1281581_1920.jpg',
+    location: 'Samarkand, Uzbekistan',
+    time: '11.30 - 15.30',
     description:
       'An in-depth seminar exploring climate change, sustainability strategies, and how science-driven policies can shape a greener future.',
   },
@@ -63,8 +63,8 @@ const EVENTS: Event[] = [
     id: 6,
     title: 'Personal Finance & Investment Fundamentals',
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop',
-    location: 'California, United State',
-    time: '08.00 - 11.30',
+    location: 'Tashkent, Uzbekistan',
+    time: '09.00 - 11.30',
     description:
       'Learn the basics of budgeting, investing, and long-term financial planning, including stocks, ETFs, and risk management.',
   },

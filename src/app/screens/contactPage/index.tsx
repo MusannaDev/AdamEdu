@@ -5,7 +5,6 @@ import Contact from "./contact";
 
 export default function ContactPage() {
   const contact = useRouteMatch();
-  console.log("contact:", contact);
 
   return (
     <div className={"courses-page"}>

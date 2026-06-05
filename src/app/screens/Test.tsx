@@ -22,18 +22,14 @@ class Test extends Component {
   };
   
   componentDidMount() {
-    console.log("componentDidMount");
     // runs after first render => RETRIEVE DATA FROM BACKEND
   }
 
   componentWillUnmount() {
-    console.log("componentWillUnmount");
     // runs before component unmount => ACTIVITIES BEFORE HIDING
   }
 
-  componentDidUpdate() {
-    console.log("componentDidUpdate"); // update bo'lganda
-  }
+  componentDidUpdate() {}
   
   render() {
     return (

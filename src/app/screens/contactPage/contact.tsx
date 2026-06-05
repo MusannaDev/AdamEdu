@@ -50,8 +50,6 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically send the form data to a backend
-    console.log("Form submitted:", formData);
     setSubmitted(true);
     // Reset form after 2 seconds
     setTimeout(() => {
@@ -75,6 +73,7 @@ export default function Contact() {
             {/* Map Section */}
             <div className="map-wrapper">
               <iframe
+                title="Adam Global Education Center location map"
                 width="100%"
                 height="100%"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.1234567890!2d-118.2437!3d34.0522!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c75dbed57005%3A0xe677a9d6d64908b0!2sLos%20Angeles%2C%20CA!5e0!3m2!1sen!2sus!4v1234567890"

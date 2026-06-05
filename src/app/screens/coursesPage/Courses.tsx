@@ -1,4 +1,4 @@
-import React, { ChangeEvent, useEffect, useState } from "react";
+import React, { ChangeEvent, useEffect, useMemo, useState } from "react";
 import {
   Container,
   Box,
@@ -50,16 +50,17 @@ interface CoursesProps {
 
 export default function Courses(props: CoursesProps) {
   const { onAdd } = props;
-  const { setCourses } = actionDispatch(useDispatch());
+  const dispatch = useDispatch();
+  const { setCourses } = useMemo(() => actionDispatch(dispatch), [dispatch]);
   const { courses } = useSelector(coursesRetriever);
   const [isLoading, setIsLoading] = useState(true);
-  const [savedCourses, setSavedCourses] = useState<string[]>([]); // Saqlangan kurslar ID'lari
+  const [savedCourses, setSavedCourses] = useState<string[]>([]); 
 
   const [courseSearch, setCourseSearch] = useState<CourseInquiry>({
     page: 1,
-    limit: 6, // Dizaynda 6 ta kartochka bor
+    limit: 6, 
     order: "createdAt",
-    CourseCollection: CourseCollection.IT, 
+    CourseCollection: CourseCollection.IT,
   });
 
   const [searchText, setSearchText] = useState<string>("");
@@ -74,19 +75,18 @@ export default function Courses(props: CoursesProps) {
         setCourses(data);
         setIsLoading(false);
       })
-      .catch((err) => {
-        console.log(err);
+      .catch(() => {
         setIsLoading(false);
       });
-  }, [courseSearch]);
+  }, [courseSearch, setCourses]);
 
   useEffect(() => {
-      if(searchText === "") {
-        courseSearch.search = "";
-        /* setProductSearch({ ...productSearch }) */
-       
-      }
-    }, [searchText]);
+    if(searchText === "") {
+      setCourseSearch((prev) => (
+        prev.search ? { ...prev, page: 1, search: "" } : prev
+      ));
+    }
+  }, [searchText]);
 
 
   /* HANDLERS */
@@ -134,8 +134,6 @@ export default function Courses(props: CoursesProps) {
     if (isSaved) {
       // Basketdan olib tashlash
       setSavedCourses(savedCourses.filter(id => id !== course._id));
-      // Bu yerda basketdan olib tashlash logikasi
-      console.log("Removed from basket:", course._id);
     } else {
       // Basketga qo'shish
       setSavedCourses([...savedCourses, course._id]);
@@ -150,7 +148,6 @@ export default function Courses(props: CoursesProps) {
       };
       
       onAdd(cartItem);
-      console.log("Added to basket:", course._id);
     }
   };
 
@@ -240,7 +237,7 @@ export default function Courses(props: CoursesProps) {
                 courses.map((course: Course) => {
                   const imagePath = `${serverApi}/${course.courseImages[0]}`;
                   const isSaved = savedCourses.includes(course._id);
-                  // Backend'dan keladigan ma'lumotlarga moslash kerak
+                  
                   const authorImage = "/path/to/default/author.jpg"; // Buni backend'dan olish kerak
 
                   return (
@@ -257,7 +254,7 @@ export default function Courses(props: CoursesProps) {
                       />
                       <CardContent sx={{ position: "relative", pt: 4 }}>
                         <Avatar
-                          src={authorImage} // O'qituvchi rasmi backend'dan kelishi kerak
+                          src={authorImage} 
                           sx={{
                             width: 56,
                             height: 56,
@@ -272,7 +269,22 @@ export default function Courses(props: CoursesProps) {
                             <Typography variant="h6" component="div" color="primary.main" fontWeight="bold">
                                 ${course.coursePrice}
                             </Typography>
-                            <Rating name="read-only" value={course.courseRating} readOnly size="small" />
+                            <Rating 
+                              name={`rating-${course._id}`}
+                              value={course.courseRating} 
+                              size="small"
+                              sx={{
+                                '& .MuiRating-iconFilled': {
+                                  color: '#FFD700',
+                                },
+                                '& .MuiRating-iconHover': {
+                                  color: '#FFD700',
+                                },
+                                '& .MuiRating-iconEmpty': {
+                                  color: '#ccc',
+                                },
+                              }}
+                            />
                         </Stack>
 
                         <Typography gutterBottom variant="h5" component="div" mt={1} fontWeight="bold">

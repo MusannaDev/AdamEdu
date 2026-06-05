@@ -33,7 +33,7 @@ const actionDispatch = (dispatch: Dispatch) => ({
   const history = useHistory();
   const { authMember, orderBuilder } = useGlobals();
   const [value, setValue] = useState("1");
-  const [orderInquiry, setOrderInquiry] = useState<OrderInquiry>({
+  const [orderInquiry] = useState<OrderInquiry>({
     page: 1,
     limit: 5,
     orderStatus: OrderStatus.PAUSE,
@@ -45,18 +45,18 @@ const actionDispatch = (dispatch: Dispatch) => ({
     order
       .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.PAUSE })
       .then((data) => setPausedOrders(data))
-      .catch((err) => console.log(err));
+      .catch(() => undefined);
 
       order
       .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.PROCESS })
       .then((data) => setProcessOrders(data))
-      .catch((err) => console.log(err));
+      .catch(() => undefined);
 
       order
       .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.FINISH })
       .then((data) => setFinishedOrders(data))
-      .catch((err) => console.log(err));
-  }, [orderInquiry, orderBuilder])
+      .catch(() => undefined);
+  }, [orderInquiry, orderBuilder, setPausedOrders, setProcessOrders, setFinishedOrders])
 
   /* HANDLAERS */
   const handleChange = (e: SyntheticEvent, newValue: string) => {
@@ -100,6 +100,7 @@ const actionDispatch = (dispatch: Dispatch) => ({
                         ? `${serverApi}/${authMember.memberImage}`
                         : "/icons/default-user.svg" }
                   className="order-user-avatar" 
+                  alt={authMember?.memberNick || "Member"}
                 />
               </div>
 
@@ -111,6 +112,7 @@ const actionDispatch = (dispatch: Dispatch) => ({
                     : "/icons/user-badge.svg"
                   } 
                   className="order-user-prof-img" 
+                  alt={authMember?.memberType || "Member type"}
                 />
               </div>
               <span className="order-user-name">{authMember?.memberNick}</span>

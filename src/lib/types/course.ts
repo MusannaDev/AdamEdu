@@ -1,5 +1,5 @@
 
-import { CourseCollection, CourseType, CourseStatus } from "../enums/course.enum";
+import { CourseCollection, CourseType, CourseStatus, CourseDuration } from "../enums/course.enum";
 
 export interface Course {
   _id: string;
@@ -9,6 +9,7 @@ export interface Course {
   coursePrice: number;
   courseLeftCount: number;
   courseType: CourseType;
+  courseDuration: CourseDuration
   courseVolume: number;
   courseDesc?: string;
   courseImages: string[];

@@ -9,6 +9,7 @@ import "./css/index.css";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import theme from "./app/MaterialTheme";
 import ContextProvider from "./app/context/ContextProvider";
+import { SocketProvider } from "./app/context/SocketContext";
 
 const container = document.getElementById("root")!;
 const root = createRoot(container);
@@ -17,12 +18,14 @@ const root = createRoot(container);
 root.render(  <React.StrictMode>
     <Provider store={store}>
       <ContextProvider>
+        <SocketProvider>
         <ThemeProvider theme={theme}>
           <CssBaseline /> {/* provides using same for browsers */}
           <Router>
             <App />
           </Router>
         </ThemeProvider>
+        </SocketProvider>
       </ContextProvider>
     </Provider>
   </React.StrictMode>,

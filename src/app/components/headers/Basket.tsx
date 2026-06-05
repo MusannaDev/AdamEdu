@@ -62,7 +62,6 @@ export default function Basket(props: BasketProps) {
 
       setOrderBuilder(new Date());
     } catch(err) {
-      console.log(err);
       sweetErrorHandling(err).then();
     }
   }

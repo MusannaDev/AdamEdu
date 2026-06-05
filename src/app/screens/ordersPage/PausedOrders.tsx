@@ -8,7 +8,6 @@ import { retrievePausedOrders, } from "./selector";
 import { Messages, serverApi } from "../../../lib/config";
 import { Order, OrderItem, OrderUpdateInput } from '../../../lib/types/order';
 import { Course } from '../../../lib/types/course';
-import { Product } from '../../../lib/types/product';
 import { T } from '../../../lib/types/common';
 import { sweetErrorHandling } from '../../../lib/sweetAlert';
 import { OrderStatus } from '../../../lib/enums/order.enum';
@@ -51,7 +50,6 @@ export default function PausedOrders(props: PausedOrdersProps) {
         setOrderBuilder(new Date());
       }
     } catch(err) {
-      console.log(err);
       sweetErrorHandling(err).then();
     }
   }
@@ -75,7 +73,6 @@ export default function PausedOrders(props: PausedOrdersProps) {
         setOrderBuilder(new Date());
       }
     } catch(err) {
-      console.log(err);
       sweetErrorHandling(err).then();
     }
   }
@@ -91,7 +88,6 @@ export default function PausedOrders(props: PausedOrdersProps) {
                 {order?.orderItems?.map((item: OrderItem) => {
                   // Null check va array check
                   if (!order.courseData || !Array.isArray(order.courseData)) {
-                    console.log("courseData mavjud emas yoki array emas:", order);
                     return null;
                   }
                   
@@ -99,7 +95,6 @@ export default function PausedOrders(props: PausedOrdersProps) {
                   const itemId = item.courseId || item.productId;
                   
                   if (!itemId) {
-                    console.log("Item ID topilmadi:", item);
                     return null;
                   }
                   
@@ -108,12 +103,10 @@ export default function PausedOrders(props: PausedOrdersProps) {
                   );
                   
                   if (!course) {
-                    console.log("Course topilmadi, ID:", itemId);
                     return null;
                   }
                   
                   if (!course.courseImages || !course.courseImages[0]) {
-                    console.log("Course images mavjud emas:", course);
                     return null;
                   }
                   

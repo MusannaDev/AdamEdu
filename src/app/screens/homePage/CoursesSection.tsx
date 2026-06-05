@@ -25,7 +25,6 @@ const popularCoursesRetriever = createSelector(
 export default function CoursesSection() {
   const { popularCourses } = useSelector(popularCoursesRetriever);
 
-  /* console.log("popularCourses:", popularCourses); */
   return (
     <div className="popular-courses-frame">
       <Container>

@@ -59,13 +59,13 @@ export default function ChosenProduct(props: ChosenProductProps) {
     product
       .getProduct(productId)
       .then(data => setChosenProduct(data))
-      .catch(err => console.log(err));
+      .catch(() => undefined);
 
     const member = new MemberService();
     member 
       .getAdmin()
       .then(data => setAdmin(data))
-      .catch(err => console.log(err))
+      .catch(() => undefined)
   }, [productId, setAdmin, setChosenProduct]);
 
   if(!chosenProduct) return null;

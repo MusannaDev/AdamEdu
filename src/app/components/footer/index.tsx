@@ -12,9 +12,9 @@ import {
   Button,
   IconButton,
   Divider,
+  Link,
 } from '@mui/material';
 import {
-  MenuBook as MenuBookIcon,
   Phone as PhoneIcon,
   Email as EmailIcon,
   LocationOn as LocationOnIcon,
@@ -25,12 +25,11 @@ import {
   Instagram as InstagramIcon,
   Send as SendIcon,
 } from '@mui/icons-material';
-import { Link } from '@mui/material';
 
 const quickLinks = [
-  { name: 'About Us', path: '/about' },
-  { name: 'Courses', path: '/course' },
-  { name: 'Events', path: '/event' },
+  { name: 'About Us', path: '/help' },
+  { name: 'Courses', path: '/courses' },
+  { name: 'Events', path: '/events' },
   { name: 'Blog', path: '/blog' },
   { name: 'Contact', path: '/contact' },
   { name: 'Privacy Policy', path: '/privacy' },
@@ -47,149 +46,52 @@ const popularCourses = [
 
 export default function Footer() {
   return (
-    <Box
-      component="footer"
-      sx={{
-        bgcolor: '#1a1a1a',
-        color: 'white',
-        pt: 8,
-        pb: 3,
-        mt: 8,
-      }}
-    >
-      <Container maxWidth="lg">
+    <Box component="footer" className="footer">
+      <Container maxWidth="lg">    
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+
           {/* About Section */}
           <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 45%', md: '1 1 22%' } }}>
             <Box sx={{ mb: 3 }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-                <img className="brand-logo" src="/img/adam-edu-logo2.png" alt="LearaPress" />
+                <img className="footer-brand-logo" src="/img/adam-edu-logo2.png" alt="AdamEdu" />
                 <Box>
                   <Typography
                     variant="h6"
-                    sx={{
-                      fontFamily: 'Poppins',
-                      fontWeight: 700,
-                      lineHeight: 1,
-                      color: 'white',
-                    }}
+                    sx={{ fontFamily: 'Poppins', fontWeight: 700, lineHeight: 1, color: 'white' }}
                   >
                     AdamEdu
                   </Typography>
                   <Typography
                     variant="caption"
-                    sx={{
-                      color: '#999',
-                      fontSize: '0.7rem',
-                      fontFamily: 'Inter',
-                    }}
+                    sx={{ color: '#999', fontSize: '0.7rem', fontFamily: 'Inter' }}
                   >
                     Education Center
                   </Typography>
                 </Box>
               </Box>
-              <Typography
-                variant="body2"
-                sx={{
-                  color: '#ccc',
-                  lineHeight: 1.7,
-                  fontFamily: 'Inter',
-                  fontSize: '0.9rem',
-                }}
-              >
+              <Typography variant="body2" className="footer-about-text">
                 Empowering learners worldwide with quality education and innovative teaching methods. Join us on your journey to success.
               </Typography>
             </Box>
-            <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
-              <IconButton
-                size="small"
-                sx={{
-                  bgcolor: '#2a2a2a',
-                  color: '#FDB714',
-                  '&:hover': { bgcolor: '#FDB714', color: '#1a1a1a' },
-                }}
-              >
-                <FacebookIcon sx={{ fontSize: 18 }} />
-              </IconButton>
-              <IconButton
-                size="small"
-                sx={{
-                  bgcolor: '#2a2a2a',
-                  color: '#FDB714',
-                  '&:hover': { bgcolor: '#FDB714', color: '#1a1a1a' },
-                }}
-              >
-                <TwitterIcon sx={{ fontSize: 18 }} />
-              </IconButton>
-              <IconButton
-                size="small"
-                sx={{
-                  bgcolor: '#2a2a2a',
-                  color: '#FDB714',
-                  '&:hover': { bgcolor: '#FDB714', color: '#1a1a1a' },
-                }}
-              >
-                <LinkedInIcon sx={{ fontSize: 18 }} />
-              </IconButton>
-              <IconButton
-                size="small"
-                sx={{
-                  bgcolor: '#2a2a2a',
-                  color: '#FDB714',
-                  '&:hover': { bgcolor: '#FDB714', color: '#1a1a1a' },
-                }}
-              >
-                <InstagramIcon sx={{ fontSize: 18 }} />
-              </IconButton>
-              <IconButton
-                size="small"
-                sx={{
-                  bgcolor: '#2a2a2a',
-                  color: '#FDB714',
-                  '&:hover': { bgcolor: '#FDB714', color: '#1a1a1a' },
-                }}
-              >
-                <WhatsAppIcon sx={{ fontSize: 18 }} />
-              </IconButton>
+
+            {/* Social Icons */}
+            <Box className="footer-socials">
+              <IconButton size="small"><FacebookIcon sx={{ fontSize: 18 }} /></IconButton>
+              <IconButton size="small"><TwitterIcon sx={{ fontSize: 18 }} /></IconButton>
+              <IconButton size="small"><LinkedInIcon sx={{ fontSize: 18 }} /></IconButton>
+              <IconButton size="small"><InstagramIcon sx={{ fontSize: 18 }} /></IconButton>
+              <IconButton size="small"><WhatsAppIcon sx={{ fontSize: 18 }} /></IconButton>
             </Box>
           </Box>
 
           {/* Quick Links */}
           <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 45%', md: '1 1 18%' } }}>
-            <Typography
-              variant="h6"
-              sx={{
-                fontFamily: 'Poppins',
-                fontWeight: 600,
-                mb: 2,
-                fontSize: '1.1rem',
-                color: 'white',
-              }}
-            >
-              Quick Links
-            </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+            <Typography variant="h6" className="footer-title">Quick Links</Typography>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
               {quickLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.path}
-                  style={{ textDecoration: 'none' }}
-                >
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      color: '#ccc',
-                      fontFamily: 'Inter',
-                      fontSize: '0.9rem',
-                      '&:hover': {
-                        color: '#FDB714',
-                        cursor: 'pointer',
-                      },
-                      transition: 'color 0.3s',
-                    }}
-                  >
-                    {link.name}
-                  </Typography>
+                <Link key={link.name} href={link.path} className="footer-link">
+                  {link.name}
                 </Link>
               ))}
             </Box>
@@ -197,181 +99,66 @@ export default function Footer() {
 
           {/* Popular Courses */}
           <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 45%', md: '1 1 22%' } }}>
-            <Typography
-              variant="h6"
-              sx={{
-                fontFamily: 'Poppins',
-                fontWeight: 600,
-                mb: 2,
-                fontSize: '1.1rem',
-                color: 'white',
-              }}
-            >
-              Popular Courses
-            </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+            <Typography variant="h6" className="footer-title">Popular Courses</Typography>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
               {popularCourses.map((course) => (
-                <Typography
-                  key={course}
-                  variant="body2"
-                  sx={{
-                    color: '#ccc',
-                    fontFamily: 'Inter',
-                    fontSize: '0.9rem',
-                    '&:hover': {
-                      color: '#FDB714',
-                      cursor: 'pointer',
-                    },
-                    transition: 'color 0.3s',
-                  }}
-                >
+                <Link key={course} href="#" className="footer-link">
                   {course}
-                </Typography>
+                </Link>
               ))}
             </Box>
           </Box>
 
           {/* Contact & Newsletter */}
           <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 45%', md: '1 1 30%' } }}>
-            <Typography
-              variant="h6"
-              sx={{
-                fontFamily: 'Poppins',
-                fontWeight: 600,
-                mb: 2,
-                fontSize: '1.1rem',
-                color: 'white',
-              }}
-            >
-              Contact Info
-            </Typography>
+            <Typography variant="h6" className="footer-title">Contact Info</Typography>
+
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <PhoneIcon sx={{ color: '#FDB714', fontSize: 20 }} />
-                <Typography variant="body2" sx={{ color: '#ccc', fontFamily: 'Inter', fontSize: '0.9rem' }}>
-                  +821073205355
-                </Typography>
+              <Box className="footer-contact-item">
+                <PhoneIcon />
+                <Typography variant="body2">+821073205355</Typography>
               </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                <EmailIcon sx={{ color: '#FDB714', fontSize: 20 }} />
-                <Typography variant="body2" sx={{ color: '#ccc', fontFamily: 'Inter', fontSize: '0.9rem' }}>
-                  juraevotabek2002@gmail.com
-                </Typography>
+              <Box className="footer-contact-item">
+                <EmailIcon />
+                <Typography variant="body2">juraevotabek2002@gmail.com</Typography>
               </Box>
-              <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
-                <LocationOnIcon sx={{ color: '#FDB714', fontSize: 20 }} />
-                <Typography variant="body2" sx={{ color: '#ccc', fontFamily: 'Inter', fontSize: '0.9rem' }}>
+              <Box className="footer-contact-item">
+                <LocationOnIcon />
+                <Typography variant="body2">
                   서울특별시 강동구 진황도로27나길 11-6, 101
                 </Typography>
               </Box>
             </Box>
 
-            <Typography
-              variant="h6"
-              sx={{
-                fontFamily: 'Poppins',
-                fontWeight: 600,
-                mb: 2,
-                fontSize: '1rem',
-                color: 'white',
-              }}
-            >
-              Newsletter
-            </Typography>
-            <Box sx={{ display: 'flex', gap: 1 }}>
+            <Typography variant="h6" className="footer-title">Newsletter</Typography>
+            <Box className="footer-newsletter" sx={{ display: 'flex' }}>
               <TextField
                 placeholder="Your email"
                 variant="outlined"
                 size="small"
-                sx={{
-                  flex: 1,
-                  '& .MuiOutlinedInput-root': {
-                    bgcolor: '#2a2a2a',
-                    color: 'white',
-                    fontFamily: 'Inter',
-                    '& fieldset': {
-                      borderColor: '#3a3a3a',
-                    },
-                    '&:hover fieldset': {
-                      borderColor: '#FDB714',
-                    },
-                    '&.Mui-focused fieldset': {
-                      borderColor: '#FDB714',
-                    },
-                  },
-                  '& .MuiOutlinedInput-input': {
-                    fontSize: '0.9rem',
-                  },
-                }}
+                sx={{ flex: 1 }}
               />
-              <Button
-                variant="contained"
-                sx={{
-                  bgcolor: '#FDB714',
-                  color: '#1a1a1a',
-                  minWidth: 'auto',
-                  px: 2,
-                  '&:hover': {
-                    bgcolor: '#E5A512',
-                  },
-                }}
-              >
+              <Button variant="contained">
                 <SendIcon sx={{ fontSize: 20 }} />
               </Button>
             </Box>
           </Box>
+
         </Box>
 
-        <Divider sx={{ my: 4, borderColor: '#3a3a3a' }} />
+        <Divider className="footer-divider" />
 
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: 2,
-          }}
-        >
-          <Typography
-            variant="body2"
-            sx={{
-              color: '#999',
-              fontFamily: 'Inter',
-              fontSize: '0.85rem',
-            }}
-          >
+        {/* Bottom Bar */}
+        <Box className="footer-bottom">
+          <Typography className="footer-bottom-text">
             © {new Date().getFullYear()} AdamEdu. All rights reserved.
           </Typography>
-          <Box sx={{ display: 'flex', gap: 3 }}>
-            <Link href="/terms" style={{ textDecoration: 'none' }}>
-              <Typography
-                variant="body2"
-                sx={{
-                  color: '#999',
-                  fontFamily: 'Inter',
-                  fontSize: '0.85rem',
-                  '&:hover': { color: '#FDB714' },
-                }}
-              >
-                Terms of Service
-              </Typography>
-            </Link>
-            <Link href="/privacy" style={{ textDecoration: 'none' }}>
-              <Typography
-                variant="body2"
-                sx={{
-                  color: '#999',
-                  fontFamily: 'Inter',
-                  fontSize: '0.85rem',
-                  '&:hover': { color: '#FDB714' },
-                }}
-              >
-                Privacy Policy
-              </Typography>
-            </Link>
+          <Box className="footer-bottom-links">
+            <Link href="/terms" className="footer-bottom-link">Terms of Service</Link>
+            <Link href="/privacy" className="footer-bottom-link">Privacy Policy</Link>
           </Box>
         </Box>
+
       </Container>
     </Box>
   );

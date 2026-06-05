@@ -54,7 +54,7 @@ export default function Products(props: ProductsProps) {
     product
       .getProducts(productSearch) // target object => productSearch
       .then((data) => setProducts(data)) // REDUX => slice
-      .catch(err => console.log(err))
+      .catch(() => undefined)
   }, [productSearch]);
 
   useEffect(() => {

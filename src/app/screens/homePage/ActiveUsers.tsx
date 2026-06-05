@@ -21,7 +21,6 @@ const topUsersRetriever = createSelector(
 
 export default function ActiveUsers() {
   const { topUsers } = useSelector(topUsersRetriever);
-  console.log("topUsers:", topUsers);
 
   // Faqat 6 ta active userni ko'rsatish
   const displayUsers = topUsers ? topUsers.slice(0, 6) : [];

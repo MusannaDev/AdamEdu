@@ -5,6 +5,7 @@ import { CartItem } from "../../../lib/types/search";
 import useGlobals from "../../hooks/useGlobal";
 import { Logout } from "@mui/icons-material";
 import { serverApi } from "../../../lib/config";
+import "../../../css/navbar.css"
 
 interface OtherNavbarProps {
   cartItems:  CartItem[];
@@ -21,26 +22,26 @@ interface OtherNavbarProps {
 }
 
 export default function OtherNavbar(props: OtherNavbarProps) {
-    const { 
-      cartItems, 
-      onAdd, 
-      onRemove, 
-      onDelete, 
-      onDeleteAll, 
-      setLoginOpen,
-      handleLogoutClick,
-      anchorEl,
-      hanldeCloseLogout,
-      handleLogoutRequest,  
+  const { 
+    cartItems, 
+    onAdd, 
+    onRemove, 
+    onDelete, 
+    onDeleteAll, 
+    setLoginOpen,
+    handleLogoutClick,
+    anchorEl,
+    hanldeCloseLogout,
+    handleLogoutRequest,  
   } = props;
-    const { authMember } = useGlobals();
-    
+  const { authMember } = useGlobals();
   
-    return <div className="other-navbar">
+  return (
+    <div className="other-navbar">
       <Container className="navbar-container">
         <Stack className="menu">
-          <Box className= {"logo"}>
-            <NavLink to={"/"}>
+          <Box className="logo">
+            <NavLink to="/">
               <img className="brand-logo" src="/img/adam-edu-logo2.png" alt="AdamEdu" />
             </NavLink>
             <Box className="logo-text">
@@ -52,57 +53,55 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               </Typography>
             </Box>
           </Box>
+          
           <Stack className="links">
-            <Box className={"hover-line"}>
-              <NavLink to={"/"} className={"nav-link"} activeClassName={"underline"}>Home</NavLink>
+            <Box className="hover-line">
+              <NavLink to="/" className="nav-link" activeClassName="underline">
+                Home
+              </NavLink>
             </Box>
             
-            <Box className={"hover-line"}>
-              <NavLink 
-                to={"/courses"} 
-                className={"nav-link"}
-                activeClassName={"underline"}
-              >Courses</NavLink>
+            <Box className="hover-line">
+              <NavLink to="/courses" className="nav-link" activeClassName="underline">
+                Courses
+              </NavLink>
             </Box>
-            <Box className={"hover-line"}>
-              <NavLink 
-                to={"/events"} 
-                className={"nav-link"}
-                activeClassName={"underline"}
-              >Event</NavLink>
+            
+            <Box className="hover-line">
+              <NavLink to="/events" className="nav-link" activeClassName="underline">
+                Event
+              </NavLink>
             </Box>
+            
             {authMember ? (
-              <Box className={"hover-line"}>
-                <NavLink 
-                  className={"nav-link"}
-                  to={"/orders"} 
-                  activeClassName={"underline"}
-                >Orders</NavLink>
+              <Box className="hover-line">
+                <NavLink className="nav-link" to="/orders" activeClassName="underline">
+                  Orders
+                </NavLink>
               </Box>
             ) : null}
-             {authMember ? (
-              <Box className={"hover-line"}>
-                <NavLink 
-                  to={"/member-page"} 
-                  className={"nav-link"}
-                  activeClassName={"underline"}
-                >My Page</NavLink>
+            
+            {authMember ? (
+              <Box className="hover-line">
+                <NavLink to="/member-page" className="nav-link" activeClassName="underline">
+                  My Page
+                </NavLink>
               </Box>
             ) : null}
-            <Box className={"hover-line"}>
-              <NavLink to={"/help"} activeClassName={"underline"} className={"nav-link"}>Help</NavLink>
+            
+            <Box className="hover-line">
+              <NavLink to="/help" activeClassName="underline" className="nav-link">
+                Help
+              </NavLink>
             </Box>
 
-            <Box className={"hover-line"}>
-              <NavLink 
-                to={"/contact"} 
-                className={"nav-link"}
-                activeClassName={"underline"}
-              >Contact</NavLink>
+            <Box className="hover-line">
+              <NavLink to="/contact" className="nav-link" activeClassName="underline">
+                Contact
+              </NavLink>
             </Box>
 
             {/* BASKET */}
-  
             <Basket 
               cartItems={cartItems} 
               onAdd={onAdd}
@@ -110,21 +109,38 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               onDelete={onDelete}
               onDeleteAll={onDeleteAll}
             />
-  
+
             {!authMember ? (
               <Box>
                 <Button 
                   variant="contained" 
                   className="login-button" 
                   onClick={() => setLoginOpen(true)}
-                >Login</Button>
+                  sx={{
+                    backgroundColor: 'var(--primary-color)',
+                    border: '2px solid var(--primary-color)',
+                    borderRadius: '10px',
+                    padding: '8px 24px',
+                    fontWeight: 700,
+                    textTransform: 'none',
+                    boxShadow: '0 4px 12px rgba(253, 183, 20, 0.3)',
+                    '&:hover': {
+                      backgroundColor: 'var(--primary-dark)',
+                      borderColor: 'var(--primary-dark)',
+                      transform: 'translateY(-2px)',
+                      boxShadow: '0 6px 16px rgba(253, 183, 20, 0.4)',
+                    },
+                    transition: 'all 0.3s ease',
+                  }}
+                >
+                  Login
+                </Button>
               </Box>
             ) : (
               <img 
                 className="user-avatar" 
-                src={authMember?.memberImage ? `${serverApi}/${authMember?.memberImage}` : "/icons/default-user.svg" }
+                src={authMember?.memberImage ? `${serverApi}/${authMember?.memberImage}` : "/icons/default-user.svg"}
                 alt="default-user"
-                aria-haspopup={"true"}
                 onClick={handleLogoutClick}
               />
             )}
@@ -141,6 +157,8 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                   overflow: 'visible',
                   filter: 'drop-shadow(0px 2px 8px rgba(0,0,0,0.32))',
                   mt: 1.5,
+                  borderRadius: '12px',
+                  border: '2px solid var(--primary-color)',
                   '& .MuiAvatar-root': {
                     width: 32,
                     height: 32,
@@ -164,16 +182,23 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               transformOrigin={{ horizontal: 'right', vertical: 'top' }}
               anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
             >
-              <MenuItem onClick={handleLogoutRequest} >
+              <MenuItem 
+                onClick={handleLogoutRequest}
+                sx={{
+                  '&:hover': {
+                    backgroundColor: 'var(--primary-lighter)',
+                  }
+                }}
+              >
                 <ListItemIcon>
-                  <Logout fontSize="small" style={{ color: 'blue' }} />
+                  <Logout fontSize="small" style={{ color: 'var(--primary-color)' }} />
                 </ListItemIcon>
                 Logout
               </MenuItem>
             </Menu>
-
           </Stack>
         </Stack>
       </Container>
     </div>
+  );
 }

@@ -1,14 +1,19 @@
-import { configureStore, ThunkAction, Action,  } from "@reduxjs/toolkit";
+import { configureStore, ThunkAction, Action, Middleware } from "@reduxjs/toolkit";
 import HomePageReducers from "./screens/homePage/slice";
-import reduxLogger from "redux-logger";
+import { createLogger } from "redux-logger";
 import ProductsPageReducers from "./screens/productsPage/slice";
 import OrdersPageReducers from "./screens/ordersPage/slice";
 import CoursesPageReducers from "./screens/coursesPage/slice";
 
+const logger = createLogger() as Middleware;
+
 export const store = configureStore({
-  middleware: (getDefaultMiddleware) => 
-  // @ts-ignore
-    getDefaultMiddleware().concat(reduxLogger),
+  middleware: (getDefaultMiddleware) => {
+    const middleware = getDefaultMiddleware();
+    return process.env.NODE_ENV === "development"
+      ? middleware.concat(logger)
+      : middleware;
+  },
   reducer: {
     homePage: HomePageReducers,
     productsPage: ProductsPageReducers,
